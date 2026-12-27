@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currículo Afiado — Mannotec</title>
+<meta name="description" content="Cola a vaga e o teu currículo: vê o que a vaga pede, o que já tens e o que falta, sem inventar experiência.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b3d5c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f4f7f9;--card:#fff;--ink:#12212b;--mut:#5b6b76;--acc:#0b6ea8;--acc2:#0b3d5c;--ok:#127a4a;--warn:#b25b00;--line:#dbe4ea}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;padding:22px 16px}
+header h1{margin:0;font-size:26px}header p{margin:6px 0 0;opacity:.92;max-width:640px}
+main{max-width:880px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+label{font-weight:650;display:block;margin:0 0 6px}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;resize:vertical}
+.hint{color:var(--mut);font-size:14px;margin:6px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}
+button.sec{background:#e8eff4;color:var(--acc2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.score{font-size:44px;font-weight:800;color:var(--acc2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border-radius:999px;padding:5px 11px;font-size:14px;background:#e6f3ec;color:var(--ok);border:1px solid #bfe0cf}
+.chip.miss{background:#fdf0e2;color:var(--warn);border-color:#f2d3ac}
+ul{margin:8px 0;padding-left:20px}li{margin:5px 0}
+pre{white-space:pre-wrap;background:#f0f4f7;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+.err{color:#a11;font-weight:650}
+footer{color:var(--mut);text-align:center;padding:8px 16px 28px;font-size:14px}
+@media print{header,.no-print{display:none}body{background:#fff}.card{border:0}}
+</style>
+</head>
+<body>
+<header>
+<h1>Currículo Afiado</h1>
+<p>Cola a vaga e o teu currículo. A ferramenta mostra o que a vaga pede, o que o teu CV já prova e o que falta — sem inventar experiência. Tudo corre no teu aparelho; nada é enviado para servidor nenhum.</p>
+</header>
+<main>
+<section class="card no-print">
+<label for="vaga">1. Descrição da vaga</label>
+<textarea id="vaga" placeholder="Cola aqui o texto completo da vaga…"></textarea>
+<p class="hint">Quanto mais completo o texto, melhor a análise.</p>
+</section>
+<section class="card no-print">
+<label for="cv">2. O teu currículo (texto)</label>
+<textarea id="cv" placeholder="Cola aqui o texto do teu currículo atual…"></textarea>
+<p class="hint">Usa só experiência real. A ferramenta nunca acrescenta o que não estiver aqui.</p>
+</section>
+<div class="row no-print">
+<button id="analisar">Analisar e afiar</button>
+<button class="sec" id="exemplo">Ver com exemplo</button>
+</div>
+<p class="err" id="erro" role="alert"></p>
+<section class="card" id="resultado" hidden>
+<div class="score" id="score"></div>
+<p id="resumo"></p>
+<h2>Já tens no CV</h2>
+<div class="chips" id="tenho"></div>
+<h2>A vaga pede e o CV não mostra</h2>
+<div class="chips" id="falta"></div>
+<p class="hint">Se tens alguma destas competências de verdade, acrescenta uma linha com prova (onde e quando). Se não tens, não inventes — prepara-te para falar disso na entrevista.</p>
+<h2>Linhas do teu CV que mais combinam com a vaga</h2>
+<ul id="linhas"></ul>
+<h2>Versão afiada para reveres</h2>
+<pre id="afiada"></pre>
+<div class="row no-print">
+<button class="sec" id="copiar">Copiar versão afiada</button>
+<button class="sec" id="prompt">Copiar prompt para IA</button>
+<button class="sec" onclick="window.print()">Imprimir / guardar PDF</button>
+</div>
+<p class="hint">“Prompt para IA” gera um texto pronto a colar no Claude ou Gemini para reescrever com as tuas palavras reais. Revê sempre antes de enviar.</p>
+</section>
+</main>
+<footer>Um produto <a href="https://github.com/mannotec">Mannotec</a> · Contacto: nascimentodeoliveirawellison@gmail.com</footer>
+<script>
+const STOP=new Set(("a o e de da do das dos em no na nos nas um uma uns umas para por com sem que se ao aos à às pelo pela pelos pelas como mais muito já ser são foi ter tem têm este esta estes estas isso esse essa ou mas também quando onde seu sua seus suas nosso nossa você ele ela eles elas sobre entre após até desde durante the and or of to in for with on at by an a is are be will you your we our this that as from have has experience work team job role anos ano experiência vaga candidato candidata requisitos responsabilidade responsabilidades função funções empresa oportunidade procuramos busca buscamos perfil conhecimentos conhecimento capacidade habilidades").split(/\s+/));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function keywords(text){
+  const freq={};
+  for(const w of norm(text).replace(/[^a-z0-9+#.\- ]/g," ").split(/\s+/)){
+    const t=w.replace(/^[.\-]+|[.\-]+$/g,"");
+    if(t.length<3||STOP.has(t)||/^\d+$/.test(t))continue;
+    freq[t]=(freq[t]||0)+1;
+  }
+  return Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,30).map(([w])=>w);
+}
+function analisar(){
+  const vaga=document.getElementById("vaga").value.trim();
+  const cv=document.getElementById("cv").value.trim();
+  const erro=document.getElementById("erro");
+  if(vaga.length<80||cv.length<80){erro.textContent="Cola a vaga e o currículo completos (pelo menos um parágrafo cada) para a análise fazer sentido.";return;}
+  erro.textContent="";
+  const kw=keywords(vaga), cvN=norm(cv);
+  const tenho=kw.filter(w=>cvN.includes(w)), falta=kw.filter(w=>!cvN.includes(w));
+  const pct=kw.length?Math.round(tenho.length/kw.length*100):0;
+  document.getElementById("score").textContent=pct+"%";
+  document.getElementById("resumo").textContent="O teu CV já mostra "+tenho.length+" dos "+kw.length+" termos mais pedidos nesta vaga.";
+  const chip=(el,arr,cls)=>{el.innerHTML=arr.length?arr.map(w=>'<span class="chip '+cls+'">'+w+"</span>").join(""):'<span class="hint">Nada aqui.</span>';};
+  chip(document.getElementById("tenho"),tenho,"");
+  chip(document.getElementById("falta"),falta,"miss");
+  const linhas=cv.split(/\n+/).map(s=>s.trim()).filter(s=>s.length>15)
+    .map(s=>({s,n:tenho.filter(w=>norm(s).includes(w)).length}))
+    .filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,8);
+  document.getElementById("linhas").innerHTML=linhas.length?linhas.map(x=>"<li>"+x.s.replace(/</g,"&lt;")+"</li>").join(""):'<li class="hint">Nenhuma linha combina ainda. Acrescenta provas reais das competências em falta.</li>';
+  const topo=linhas.map(x=>"• "+x.s).join("\n");
+  document.getElementById("afiada").textContent=
+    "PONTOS FORTES PARA ESTA VAGA (do meu CV, para colocar no topo)\n"+(topo||"• (acrescentar provas reais)")+
+    "\n\nA REFORÇAR SE FOR VERDADE\n"+(falta.length?falta.map(w=>"• "+w+": onde usei, quando, resultado").join("\n"):"• Nada em falta nos termos principais.")+
+    "\n\n--- CURRÍCULO ORIGINAL ---\n"+cv;
+  document.getElementById("resultado").hidden=false;
+  document.getElementById("resultado").scrollIntoView({behavior:"smooth"});
+  window._prompt="Reescreve o meu currículo ajustado a esta vaga, usando SOMENTE factos do meu currículo original. Não inventes experiência, datas nem competências. Destaca no topo o que combina com a vaga e mantém tudo verdadeiro e enxuto.\n\nVAGA:\n"+vaga+"\n\nMEU CURRÍCULO:\n"+cv;
+}
+document.getElementById("analisar").onclick=analisar;
+document.getElementById("exemplo").onclick=()=>{
+  document.getElementById("vaga").value="Procuramos técnico de suporte helpdesk para atendimento em português por telefone e chat. Requisitos: experiência com suporte remoto, registo de tickets, Windows, redes, SQL básico, documentação de procedimentos e trabalho em equipa. Valorizamos HL7 e SAP.";
+  document.getElementById("cv").value="Técnico de suporte com experiência em helpdesk por telefone e chat em português.\nSuporte remoto a utilizadores Windows, registo e acompanhamento de tickets.\nDocumentação de procedimentos e base de conhecimento.\nConhecimentos de SQL e redes locais.\nTrabalho em equipa com escalamento para nível 2.";
+  analisar();
+};
+async function copiar(texto,btn){try{await navigator.clipboard.writeText(texto);btn.textContent="Copiado ✓";setTimeout(()=>btn.textContent=btn.dataset.t,2000);}catch(e){document.getElementById("erro").textContent="Não consegui copiar automaticamente. Seleciona o texto e copia manualmente.";}}
+const bc=document.getElementById("copiar");bc.dataset.t=bc.textContent;bc.onclick=()=>copiar(document.getElementById("afiada").textContent,bc);
+const bp=document.getElementById("prompt");bp.dataset.t=bp.textContent;bp.onclick=()=>copiar(window._prompt||"",bp);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
