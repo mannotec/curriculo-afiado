@@ -70,6 +70,10 @@ footer{color:var(--mut);text-align:center;padding:8px 16px 28px;font-size:14px}
 <button class="sec" id="copiar">Copiar versão afiada</button>
 <button class="sec" id="prompt">Copiar prompt para IA</button>
 <button class="sec" onclick="window.print()">Imprimir / guardar PDF</button>
+<button class="sec" id="baixar">Descarregar resultado (.md)</button>
+<button class="sec" id="exportar">Exportar dados (JSON)</button>
+<button class="sec" id="importarBtn">Importar dados</button>
+<input type="file" id="importar" accept="application/json" hidden>
 </div>
 <p class="hint">“Prompt para IA” gera um texto pronto a colar no Claude ou Gemini para reescrever com as tuas palavras reais. Revê sempre antes de enviar.</p>
 </section>
@@ -123,6 +127,11 @@ document.getElementById("exemplo").onclick=()=>{
 async function copiar(texto,btn){try{await navigator.clipboard.writeText(texto);btn.textContent="Copiado ✓";setTimeout(()=>btn.textContent=btn.dataset.t,2000);}catch(e){document.getElementById("erro").textContent="Não consegui copiar automaticamente. Seleciona o texto e copia manualmente.";}}
 const bc=document.getElementById("copiar");bc.dataset.t=bc.textContent;bc.onclick=()=>copiar(document.getElementById("afiada").textContent,bc);
 const bp=document.getElementById("prompt");bp.dataset.t=bp.textContent;bp.onclick=()=>copiar(window._prompt||"",bp);
+function baixar(nome,texto,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+document.getElementById("baixar").onclick=()=>baixar("curriculo-afiado.md",document.getElementById("afiada").textContent,"text/markdown");
+document.getElementById("exportar").onclick=()=>baixar("curriculo-afiado-dados.json",JSON.stringify({vaga:document.getElementById("vaga").value,cv:document.getElementById("cv").value},null,2),"application/json");
+document.getElementById("importarBtn").onclick=()=>document.getElementById("importar").click();
+document.getElementById("importar").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());document.getElementById("vaga").value=d.vaga||"";document.getElementById("cv").value=d.cv||"";analisar();}catch(_){document.getElementById("erro").textContent="Ficheiro inválido. Importa um JSON exportado por esta ferramenta.";}};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script>
 </body>
