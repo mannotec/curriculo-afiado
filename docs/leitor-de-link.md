@@ -1,10 +1,9 @@
 # Leitor de link da vaga — plano da peça de servidor
 
-Estado em 29/12/2026: **planejado, não construído.** A página atual tenta ler o
-link pelo navegador do usuário e, quando o site bloqueia, pede para colar a
-descrição. Ler LinkedIn de forma confiável exige servidor, como fazem os
-concorrentes (o ParakeetAI usa serviços externos pagos de leitura: Enrich
-Layer para perfil e Firecrawl para a vaga).
+Estado em 29/12/2026: **construído e no ar** (ver "Estado real" no fim
+deste documento). A página chama o Worker leitor e, quando o site bloqueia,
+pede para colar a descrição. Ler LinkedIn de forma confiável continua sem
+solução grátis medida — ver medições no fim.
 
 ## Por que a página sozinha não lê LinkedIn
 
@@ -69,3 +68,75 @@ Com isso, a implementação é pequena: um Worker de ~100 linhas (validar URL,
 limite de tamanho/tempo, extrair texto, responder JSON), a página passa a
 chamar o Worker antes do fallback de colar, e medimos a taxa real de leitura
 antes de anunciar qualquer coisa.
+
+---
+
+## Estado real — construído em 29/12/2026 (autorização do dono)
+
+O dono autorizou "Worker + Firecrawl grátis". Foi construído e publicado:
+
+- **Worker novo** `curriculo-afiado-leitor` na conta Cloudflare do dono
+  (mannofama), sem alterar nenhum Worker existente:
+  https://curriculo-afiado-leitor.mannofama.workers.dev
+  Código em `worker/leitor.js` (~220 linhas, sem dependências).
+- Recebe POST JSON `{url}`; só aceita pedidos com origem
+  `https://mannotec.github.io` (preflight tratado); valida URL pública
+  http/https e bloqueia SSRF (localhost, IPs privados/reservados, metadata,
+  redirects para esses destinos); limite de tempo/tamanho; limite simples
+  de 20 pedidos/minuto por IP em memória do isolate (melhor esforço:
+  reinicia quando o isolate recicla, não é partilhado entre regiões).
+- Via 1: Firecrawl `POST https://api.firecrawl.dev/v2/scrape`. Se o segredo
+  `FIRECRAWL_API_KEY` existir no Worker, usa-o; se não, chama sem chave
+  (tier keyless, limite diário por IP). Via 2: busca direta com extração
+  simples de texto. Devolve `{ok, title, text, source}` ou erro honesto
+  em pt-BR. Só o link sai do aparelho; o currículo nunca vai ao Worker.
+- A página (branch do PR) chama o Worker antes do fallback de colar a
+  descrição. Merge/publicação do site continua a precisar de aprovação.
+
+### Como a chave entra depois (sem passar por chat nem repo)
+
+1. Criar conta grátis no Firecrawl (1.000 créditos/mês, sem cartão) pelo
+   navegador, com o dono presente.
+2. No painel Cloudflare → Workers → `curriculo-afiado-leitor` → Settings →
+   Variables and Secrets → adicionar segredo `FIRECRAWL_API_KEY` com a chave.
+3. Testar de novo os links e registar aqui a taxa de leitura com chave.
+
+### Medido ao vivo em 29/12/2026 (sem chave, keyless)
+
+| Caso | Resultado |
+|---|---|
+| example.com | leu via Firecrawl, ~0,7 s |
+| 127.0.0.1, 169.254.169.254, localhost, URL inválida | recusados (400) |
+| Origem CORS errada / sem origem | recusado (403) |
+| Vaga Workable (RIA helpdesk) | leu via Firecrawl, 3.410 caracteres, ~8,1 s |
+| Vaga Lever (CI&T suporte) | leu via Firecrawl, 3.920 caracteres, ~2,0 s |
+| Vaga Workable (European Dynamics) | leu via Firecrawl, 3.558 caracteres, ~2,2 s |
+| LinkedIn `jobs/search` público | bloqueado (502 honesto) |
+| LinkedIn `jobs/view` × 3 vagas reais | bloqueadas na maioria das tentativas (502 honesto, 3–6 s); 2 leituras com sucesso em testes do fluxo integrado (~10–11 mil caracteres) — **intermitente, não confiável** |
+| LinkedIn página de empresa | leu via Firecrawl (dado enriquecido, não é vaga) |
+
+Achado importante: chamando a API do Firecrawl diretamente para uma vaga do
+LinkedIn, a resposta foi 403 dizendo que **não suportam esse site**
+(conversa enterprise/sales). Ou seja: com a chave grátis, o LinkedIn
+provavelmente continua a não ler pelo Firecrawl; a busca direta também é
+bloqueada. Não prometer leitura de LinkedIn. Para LinkedIn, colar a
+descrição continua a ser o caminho garantido.
+
+Outro limite medido: o tier keyless do Firecrawl bateu no limite por IP
+depois de poucas chamadas seguidas do mesmo endereço. Com a chave da conta
+grátis (1.000 páginas/mês), esse teto sobe e fica previsível.
+
+### Custos e onde deixa de ser grátis
+
+- Worker: grátis até 100 mil pedidos/dia; acima disso, plano pago.
+- Firecrawl: grátis 1.000 páginas/mês com conta; acima, Hobby US$ 19/mês.
+  Sem chave (keyless), limite diário por IP bem menor e não garantido.
+
+### Falta testar
+
+- Com a chave Firecrawl no segredo: repetir vagas Workable/Lever/LinkedIn
+  e medir de novo (esperado: LinkedIn continua bloqueado pelo 403 acima).
+- Links reais de vaga que o dono usa no dia a dia (5–10), incluindo
+  portais PT/ES (IEFP, vagas.pt, InfoJobs, SEXPE) — taxa real por portal.
+- Fluxo na página publicada (origem mannotec.github.io) no iPhone dele;
+  na prévia local a origem não é a permitida e o leitor recusa — esperado.
