@@ -1,87 +1,180 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Currículo Afiado — Mannotec</title>
-<meta name="description" content="Cola a vaga e o teu currículo: vê o que a vaga pede, o que já tens e o que falta, sem inventar experiência.">
+<meta name="description" content="Grátis: cole a vaga e seu currículo e veja o que a vaga pede, o que seu currículo já prova e o que falta — sem inventar experiência.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b3d5c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-:root{--bg:#f4f7f9;--card:#fff;--ink:#12212b;--mut:#5b6b76;--acc:#0b6ea8;--acc2:#0b3d5c;--ok:#127a4a;--warn:#b25b00;--line:#dbe4ea}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+:root{--bg:#f4f7f9;--card:#fff;--ink:#12212b;--mut:#5b6b76;--acc:#0b6ea8;--acc2:#0b3d5c;--ok:#127a4a;--warn:#b25b00;--line:#dbe4ea;--bad:#a11}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
 header{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;padding:22px 16px}
-header h1{margin:0;font-size:26px}header p{margin:6px 0 0;opacity:.92;max-width:640px}
+header h1{margin:0;font-size:27px}
+header p{margin:6px 0 0;opacity:.94;max-width:680px}
+.gratis{display:inline-block;background:#fff;color:var(--acc2);font-weight:800;border-radius:999px;padding:3px 12px;margin-bottom:8px;font-size:14px}
 main{max-width:880px;margin:0 auto;padding:16px;display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{margin-top:0}
 label{font-weight:650;display:block;margin:0 0 6px}
-textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;resize:vertical}
+textarea,input[type=text],input[type=url],input[type=password],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+textarea.final{min-height:260px}
 .hint{color:var(--mut);font-size:14px;margin:6px 0 0}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-button{border:0;border-radius:10px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{border:0;border-radius:10px;padding:13px 18px;min-height:50px;font:inherit;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}
 button.sec{background:#e8eff4;color:var(--acc2)}
+button.okb{background:var(--ok)}
+button.nob{background:#f3e2e2;color:var(--bad)}
 button:disabled{opacity:.5;cursor:not-allowed}
-.score{font-size:44px;font-weight:800;color:var(--acc2)}
+.score{font-size:42px;font-weight:800;color:var(--acc2);line-height:1.1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .chip{border-radius:999px;padding:5px 11px;font-size:14px;background:#e6f3ec;color:var(--ok);border:1px solid #bfe0cf}
 .chip.miss{background:#fdf0e2;color:var(--warn);border-color:#f2d3ac}
 ul{margin:8px 0;padding-left:20px}li{margin:5px 0}
-pre{white-space:pre-wrap;background:#f0f4f7;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
-.err{color:#a11;font-weight:650}
+pre{white-space:pre-wrap;word-break:break-word;background:#f0f4f7;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:15px}
+.err{color:var(--bad);font-weight:650}
+.status{font-weight:650;margin:10px 0 0}
+.aviso{background:#fdf0e2;border:1px solid #f2d3ac;border-radius:10px;padding:12px;margin-top:12px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.item h3{margin:0 0 6px;font-size:17px}
+.evidencia{color:var(--mut);font-size:14px;margin:4px 0 0}
+.antesdepois{display:grid;gap:8px}
+@media(min-width:700px){.antesdepois{grid-template-columns:1fr 1fr}}
+.antesdepois pre{margin:0}
+.rotulo{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:0 0 4px}
+.estado{font-weight:800}
+.estado.aceita{color:var(--ok)} .estado.recusada{color:var(--bad)}
 footer{color:var(--mut);text-align:center;padding:8px 16px 28px;font-size:14px}
-@media print{header,.no-print{display:none}body{background:#fff}.card{border:0}}
+.grande{font-size:18px;padding:16px}
+.modelos{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.modelos button[aria-pressed=true]{outline:3px solid var(--acc2);outline-offset:2px}
+.previa{border:1px solid var(--line);border-radius:6px;padding:28px 24px;background:#fff;color:#111;min-height:300px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.previa h1{font-size:24px;margin:0 0 4px}
+.previa h2{font-size:15px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.previa p{margin:4px 0}
+.previa ul{margin:4px 0 8px}
+.previa.modelo-simples{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
+.previa.modelo-simples h2{border-bottom:1px solid #999;padding-bottom:3px;color:#111}
+.previa.modelo-moderno{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.5}
+.previa.modelo-moderno h1{color:var(--acc2)}
+.previa.modelo-moderno h2{color:var(--acc);border-bottom:2px solid var(--acc);padding-bottom:3px}
+.previa.modelo-classico{font-family:Georgia,'Times New Roman',serif;font-size:15.5px;line-height:1.55;text-align:left}
+.previa.modelo-classico h1{text-align:center;font-weight:600}
+.previa.modelo-classico h2{text-align:center;border-top:1px solid #bbb;border-bottom:1px solid #bbb;padding:4px 0}
+@page{size:A4;margin:16mm}
+@media print{
+  body{background:#fff}
+  header,main,footer{display:none!important}
+  #printWrap{display:block!important}
+  .previa{border:0;box-shadow:none;padding:0;min-height:0}
+}
 </style>
 </head>
 <body>
 <header>
+<span class="gratis">Grátis</span>
 <h1>Currículo Afiado</h1>
-<p>Cola a vaga e o teu currículo. A ferramenta mostra o que a vaga pede, o que o teu CV já prova e o que falta — sem inventar experiência. Tudo corre no teu aparelho; nada é enviado para servidor nenhum.</p>
+<p>Cole a vaga e seu currículo. A ferramenta mostra o que a vaga pede, o que seu currículo já prova e o que falta — <strong>sem inventar experiência</strong>. A análise básica é grátis e roda no seu aparelho: seu currículo não é enviado para servidor nenhum.</p>
 </header>
 <main>
-<section class="card no-print">
-<label for="vaga">1. Descrição da vaga</label>
-<textarea id="vaga" placeholder="Cola aqui o texto completo da vaga…"></textarea>
+
+<section class="card">
+<h2>1. Cole o link da vaga</h2>
+<label for="linkVaga">Link da vaga (LinkedIn ou outro site)</label>
+<input class="grande" type="url" id="linkVaga" inputmode="url" placeholder="https://www.linkedin.com/jobs/view/…">
+<p class="status" id="linkStatus" role="status"></p>
+<p class="hint">A ferramenta tenta ler a vaga pelo link. Sites como o LinkedIn bloqueiam muitas leituras automáticas; se bloquear, ela avisa com honestidade e você cola a descrição na alternativa abaixo. Ela nunca finge que leu.</p>
+<details style="margin-top:14px">
+<summary style="font-weight:700;cursor:pointer;min-height:44px">Não tem link, ou o link bloqueou? Cole a descrição da vaga</summary>
+<label for="vaga" style="margin-top:10px">Descrição da vaga</label>
+<textarea id="vaga" placeholder="Cole aqui o texto completo da vaga…"></textarea>
 <p class="hint">Quanto mais completo o texto, melhor a análise.</p>
+</details>
 </section>
-<section class="card no-print">
-<label for="cv">2. O teu currículo (texto)</label>
-<textarea id="cv" placeholder="Cola aqui o texto do teu currículo atual…"></textarea>
-<p class="hint">Usa só experiência real. A ferramenta nunca acrescenta o que não estiver aqui.</p>
+
+<section class="card">
+<h2>2. Envie seu currículo</h2>
+<div class="row" style="margin-top:0">
+<button class="sec" id="importarCvBtn" type="button">Importar currículo (PDF, .txt ou .md)</button>
+<input type="file" id="importarCv" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" hidden>
+</div>
+<p class="status" id="cvStatus" role="status"></p>
+<p class="hint">O arquivo é lido só no seu aparelho e nunca sai dele. Se o PDF for uma foto ou estiver protegido, a leitura pode falhar — nesse caso, cole o texto abaixo.</p>
+<details style="margin-top:14px">
+<summary style="font-weight:700;cursor:pointer;min-height:44px">Ou cole o texto do currículo</summary>
+<label for="cv" style="margin-top:10px">Texto do seu currículo</label>
+<textarea id="cv" placeholder="Cole aqui o texto do seu currículo atual…"></textarea>
+</details>
+<p class="hint">Use só experiência real. A ferramenta nunca acrescenta o que não estiver aqui — nem empresa, nem data, nem qualificação.</p>
 </section>
-<div class="row no-print">
-<button id="analisar">Analisar e afiar</button>
-<button class="sec" id="exemplo">Ver com exemplo</button>
+
+<div class="row">
+<button class="grande" id="analisar" type="button">Preparar currículo para esta vaga</button>
+<button class="sec" id="exemplo" type="button">Ver com exemplo</button>
 </div>
 <p class="err" id="erro" role="alert"></p>
+
 <section class="card" id="resultado" hidden>
+<h2>Resultado da análise</h2>
 <div class="score" id="score"></div>
 <p id="resumo"></p>
-<h2>Já tens no CV</h2>
-<div class="chips" id="tenho"></div>
-<h2>A vaga pede e o CV não mostra</h2>
-<div class="chips" id="falta"></div>
-<p class="hint">Se tens alguma destas competências de verdade, acrescenta uma linha com prova (onde e quando). Se não tens, não inventes — prepara-te para falar disso na entrevista.</p>
-<h2>Linhas do teu CV que mais combinam com a vaga</h2>
-<ul id="linhas"></ul>
-<h2>Versão afiada para reveres</h2>
-<pre id="afiada"></pre>
-<div class="row no-print">
-<button class="sec" id="copiar">Copiar versão afiada</button>
-<button class="sec" id="prompt">Copiar prompt para IA</button>
-<button class="sec" onclick="window.print()">Imprimir / guardar PDF</button>
-<button class="sec" id="baixar">Descarregar resultado (.md)</button>
-<button class="sec" id="exportar">Exportar dados (JSON)</button>
-<button class="sec" id="importarBtn">Importar dados</button>
+<p class="hint">Esta conta é só a cobertura da lista abaixo: quantos termos principais da vaga já aparecem no seu currículo. Não é nota de recrutador nem de sistema de triagem, e ninguém pode prometer isso. Ela só sobe quando você confirma experiência real que tinha esquecido de escrever.</p>
+
+<h2>Já está no seu currículo</h2>
+<div id="tenho"></div>
+
+<h2>A vaga pede e o currículo não mostra</h2>
+<p class="hint">Se você tem alguma destas coisas de verdade, confirme e escreva a prova (onde e quando). Se não tem, deixe como está: não invente — prepare-se para falar disso na entrevista.</p>
+<div id="falta"></div>
+
+<h2>Sugestões de ajuste, uma a uma</h2>
+<p class="hint">Nada é aplicado sem você aceitar. Cada sugestão só reordena ou reescreve o que já existe no seu currículo, ou usa o que você confirmou acima.</p>
+<div id="sugestoes"></div>
+
+<h2>Editor do currículo</h2>
+<p class="hint">Edite o texto, escolha o modelo e veja a prévia. O PDF sai igual à prévia. Depois de mudar qualquer coisa, toque em “Reavaliar” para atualizar a conta de match.</p>
+<textarea class="final" id="finalCv" aria-label="Currículo final editável"></textarea>
+<div class="row">
+<button class="sec" id="reavaliar" type="button">Reavaliar match</button>
+</div>
+<h2 style="margin-top:18px">Modelo do currículo</h2>
+<div class="modelos" id="modelos">
+<button class="sec" type="button" data-modelo="simples" aria-pressed="true">Simples (recomendado)</button>
+<button class="sec" type="button" data-modelo="moderno" aria-pressed="false">Moderno azul</button>
+<button class="sec" type="button" data-modelo="classico" aria-pressed="false">Clássico</button>
+</div>
+<p class="hint">O modelo simples é o mais fácil para os sistemas de triagem das empresas lerem. Os outros são só aparência: o conteúdo é o mesmo.</p>
+<div class="previa modelo-simples" id="previa" aria-label="Prévia do currículo"></div>
+<div class="row">
+<button id="imprimir" type="button">Baixar em PDF (imprimir)</button>
+<button class="sec" id="baixarTxt" type="button">Baixar texto (.txt)</button>
+<button class="sec" id="baixarMd" type="button">Baixar .md</button>
+<button class="sec" id="copiarFinal" type="button">Copiar currículo final</button>
+</div>
+<p class="hint">Na tela de impressão, escolha “Salvar como PDF”. O texto continua selecionável, sem colunas complicadas.</p>
+<div class="row">
+<button class="sec" id="exportar" type="button">Exportar dados (JSON)</button>
+<button class="sec" id="importarBtn" type="button">Importar dados</button>
 <input type="file" id="importar" accept="application/json" hidden>
 </div>
-<p class="hint">“Prompt para IA” gera um texto pronto a colar no Claude ou Gemini para reescrever com as tuas palavras reais. Revê sempre antes de enviar.</p>
 </section>
 
 <section class="card" id="iaCard">
-<h2 style="margin-top:0">IA de verdade</h2>
-<p class="hint">Este produto usa <strong>Groq</strong> (modelo openai/gpt-oss-120b), para não sobrecarregar uma só chave. A chave fica guardada só neste aparelho. Sem chave, o núcleo local continua a funcionar.</p>
-<label for="iaProvedor">Provedor de IA</label>
+<h2>Quer ajuda de IA para reescrever? (opcional)</h2>
+<p class="hint">A análise acima é grátis e não precisa de nada. Se quiser, uma IA pode propor reescritas — sempre uma a uma, para você aceitar ou recusar, e com a regra de nunca inventar experiência. No automático usamos o <strong>Groq</strong>. Sua chave fica guardada só neste aparelho.</p>
+<label for="iaPedido">O que você quer que a IA faça? (opcional)</label>
+<input type="text" id="iaPedido" placeholder="Ex.: deixar o resumo mais curto e destacar o suporte por telefone">
+<label for="iaModo" style="margin-top:14px">Modo</label>
+<select id="iaModo">
+<option value="refinar">Refinar o que já existe (só fatos do seu currículo)</option>
+<option value="sugerir">Sugerir detalhes para confirmar (cada um marcado: confirme se é verdade)</option>
+</select>
+<p class="hint">Não existe aqui o modo que inventa experiência sem avisar. No modo de sugerir detalhes, nada entra no currículo sem você confirmar que é verdade para você.</p>
+<label for="iaProvedor" style="margin-top:14px">Serviço de IA</label>
 <select id="iaProvedor">
 <option value="auto">Automático — Groq (recomendado)</option>
 <option value="groq">Groq</option>
@@ -89,21 +182,29 @@ footer{color:var(--mut);text-align:center;padding:8px 16px 28px;font-size:14px}
 <option value="openrouter">OpenRouter</option>
 <option value="kilo">Kilo (grátis, sem chave)</option>
 </select>
-<label for="iaChave">Chave do provedor escolhido</label>
-<input id="iaChave" type="password" autocomplete="off" placeholder="Cola a tua chave uma vez">
-<div class="row" style="margin-top:12px">
-<button id="iaGuardar" class="sec">Guardar chave neste aparelho</button>
-<button id="iaBotao">Reescrever CV com IA para esta vaga</button>
+<div class="aviso" id="kiloAviso" hidden>
+<strong>Atenção ao Kilo:</strong> ele é grátis e não pede chave, mas pode usar o que você enviar para treinar modelos de IA. Currículo tem dados pessoais (nome, telefone, histórico). Por isso o automático usa o Groq. Só escolha o Kilo se estiver de acordo com isso.
+</div>
+<label for="iaChave" style="margin-top:14px">Sua chave do serviço escolhido</label>
+<input id="iaChave" type="password" autocomplete="off" placeholder="Cole sua chave uma vez">
+<div class="row">
+<button id="iaGuardar" class="sec" type="button">Guardar chave neste aparelho</button>
+<button id="iaBotao" type="button">Pedir sugestões à IA</button>
 </div>
 <p class="err" id="iaErro" role="alert"></p>
+<div id="iaSugestoes"></div>
 <pre id="iaResultado" hidden></pre>
-<div class="row"><button class="sec" id="iaCopiar" hidden>Copiar resultado da IA</button></div>
 </section>
+
 </main>
-<footer>Um produto <a href="https://github.com/mannotec">Mannotec</a> · Contacto: nascimentodeoliveirawellison@gmail.com</footer>
+<footer>Um produto <a href="https://github.com/mannotec">Mannotec</a> · Contato: nascimentodeoliveirawellison@gmail.com</footer>
+<div id="printWrap" style="display:none" aria-hidden="true"></div>
 <script>
-const STOP=new Set(("a o e de da do das dos em no na nos nas um uma uns umas para por com sem que se ao aos à às pelo pela pelos pelas como mais muito já ser são foi ter tem têm este esta estes estas isso esse essa ou mas também quando onde seu sua seus suas nosso nossa você ele ela eles elas sobre entre após até desde durante the and or of to in for with on at by an a is are be will you your we our this that as from have has experience work team job role anos ano experiência vaga candidato candidata requisitos responsabilidade responsabilidades função funções empresa oportunidade procuramos busca buscamos perfil conhecimentos conhecimento capacidade habilidades").split(/\s+/));
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const STOP=new Set(("a o e de da do das dos em no na nos nas um uma uns umas para por com sem que se ao aos à às pelo pela pelos pelas como mais muito já ser são foi ter tem têm este esta estes estas isso esse essa ou mas também quando onde seu sua seus suas nosso nossa você ele ela eles elas sobre entre após até desde durante the and or of to in for with on at by an is are be will you your we our this that as from have has experience work team job role anos ano experiência vaga candidato candidata requisitos responsabilidade responsabilidades função funções empresa oportunidade procuramos busca buscamos perfil conhecimentos conhecimento capacidade habilidades incluindo include including required requirements").split(/\s+/));
 function keywords(text){
   const freq={};
   for(const w of norm(text).replace(/[^a-z0-9+#.\- ]/g," ").split(/\s+/)){
@@ -111,120 +212,500 @@ function keywords(text){
     if(t.length<3||STOP.has(t)||/^\d+$/.test(t))continue;
     freq[t]=(freq[t]||0)+1;
   }
-  return Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,30).map(([w])=>w);
+  return Object.entries(freq).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,24).map(([w])=>w);
+}
+const estado={kw:[],confirmados:{},sugestoes:[],modelo:"simples",analisado:false};
+
+function evidencia(termo,texto){
+  const linhas=String(texto||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  const achou=linhas.find(l=>norm(l).includes(termo));
+  return achou||"";
+}
+function cobertura(){
+  const textoFinal=$("finalCv").value||"";
+  const base=estado.analisado&&textoFinal.trim()?textoFinal:$("cv").value;
+  const baseN=norm(base);
+  const presentes=[],ausentes=[];
+  for(const w of estado.kw){
+    if(baseN.includes(w)||estado.confirmados[w])presentes.push(w);else ausentes.push(w);
+  }
+  return {presentes,ausentes,total:estado.kw.length};
+}
+function renderMatch(){
+  window.estadoConfirmados=estado.confirmados;
+  const c=cobertura();
+  const pct=c.total?Math.round(c.presentes.length/c.total*100):0;
+  $("score").textContent=c.presentes.length+" de "+c.total+" termos ("+pct+"%)";
+  $("resumo").textContent="Match por palavras-chave: seu currículo já mostra "+c.presentes.length+" dos "+c.total+" termos principais desta vaga.";
+  const base=$("finalCv").value.trim()?$("finalCv").value:$("cv").value;
+  $("tenho").innerHTML=c.presentes.length?c.presentes.map(w=>{
+    const ev=estado.confirmados[w]?("Confirmado por você: "+estado.confirmados[w]):evidencia(w,base);
+    return '<div class="item"><span class="chip">'+esc(w)+'</span>'+(ev?'<p class="evidencia">Onde aparece: '+esc(ev)+"</p>":"")+"</div>";
+  }).join(""):'<p class="hint">Nenhum termo principal encontrado ainda.</p>';
+  $("falta").innerHTML=c.ausentes.length?c.ausentes.map(w=>
+    '<div class="item"><span class="chip miss">'+esc(w)+'</span>'+
+    '<label style="margin-top:10px"><input type="checkbox" data-confirma="'+esc(w)+'"> Tenho isto de verdade, só esqueci de escrever</label>'+
+    '<input type="text" data-prova="'+esc(w)+'" placeholder="Prova: onde e quando você usou isto" style="margin-top:8px">'+
+    '<div class="row"><button class="sec" type="button" data-acao="confirmar" data-termo="'+esc(w)+'">Confirmar e adicionar</button></div></div>'
+  ).join(""):'<p class="hint">Nada em falta nos termos principais. Isso não garante entrevista — só diz que as palavras da vaga já estão no seu texto.</p>';
+}
+function renderSugestoes(){
+  const el=$("sugestoes");
+  if(!estado.sugestoes.length){el.innerHTML='<p class="hint">Sem sugestões automáticas desta vez. Você pode editar o currículo abaixo ou pedir sugestões à IA.</p>';return;}
+  el.innerHTML=estado.sugestoes.map((s,i)=>
+    '<div class="item"><h3>'+esc(s.titulo)+'</h3>'+
+    (s.confirmar?'<p class="aviso"><strong>Confirme se isto é verdade para você</strong> antes de aceitar. Se não for, recuse.</p>':"")+
+    (s.motivo?'<p class="hint">'+esc(s.motivo)+"</p>":"")+
+    '<div class="antesdepois"><div><p class="rotulo">Antes</p><pre>'+esc(s.antes||"(nada — é um acréscimo)")+'</pre></div>'+
+    '<div><p class="rotulo">Depois</p><pre>'+esc(s.depois)+"</pre></div></div>"+
+    (s.estado?'<p class="estado '+s.estado+'">'+(s.estado==="aceita"?"Aceita ✓":"Recusada")+"</p>":
+    '<div class="row"><button class="okb" type="button" data-acao="aceitar" data-i="'+i+'">Aceitar</button>'+
+    '<button class="nob" type="button" data-acao="recusar" data-i="'+i+'">Recusar</button></div>')+
+    "</div>").join("");
+}
+function aplicarSugestao(s){
+  let texto=$("finalCv").value;
+  if(s.antes&&texto.includes(s.antes))texto=texto.replace(s.antes,s.depois);
+  else texto=texto.replace(/\s+$/,"")+"\n\n"+s.depois+"\n";
+  $("finalCv").value=texto;
+  renderPrevia();
+}
+function gerarSugestoesLocais(){
+  const cv=$("cv").value.trim();
+  const c=cobertura();
+  const linhas=cv.split(/\n+/).map(s=>s.trim()).filter(s=>s.length>15)
+    .map(s=>({s,n:c.presentes.filter(w=>norm(s).includes(w)).length}))
+    .filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,5);
+  const sug=[];
+  if(linhas.length){
+    const topo="PONTOS FORTES PARA ESTA VAGA\n"+linhas.map(x=>"• "+x.s).join("\n");
+    if(!cv.startsWith("PONTOS FORTES PARA ESTA VAGA"))
+      sug.push({titulo:"Colocar no topo as linhas que mais combinam com a vaga",antes:"",depois:topo,motivo:"Só reordena frases que já estão no seu currículo, para quem lê ver primeiro o que a vaga pede. Se ficar repetido, edite no editor abaixo.",posicao:"topo"});
+  }
+  return sug;
 }
 function analisar(){
-  const vaga=document.getElementById("vaga").value.trim();
-  const cv=document.getElementById("cv").value.trim();
-  const erro=document.getElementById("erro");
-  if(vaga.length<80||cv.length<80){erro.textContent="Cola a vaga e o currículo completos (pelo menos um parágrafo cada) para a análise fazer sentido.";return;}
-  erro.textContent="";
-  const kw=keywords(vaga), cvN=norm(cv);
-  const tenho=kw.filter(w=>cvN.includes(w)), falta=kw.filter(w=>!cvN.includes(w));
-  const pct=kw.length?Math.round(tenho.length/kw.length*100):0;
-  document.getElementById("score").textContent=pct+"%";
-  document.getElementById("resumo").textContent="O teu CV já mostra "+tenho.length+" dos "+kw.length+" termos mais pedidos nesta vaga.";
-  const chip=(el,arr,cls)=>{el.innerHTML=arr.length?arr.map(w=>'<span class="chip '+cls+'">'+w+"</span>").join(""):'<span class="hint">Nada aqui.</span>';};
-  chip(document.getElementById("tenho"),tenho,"");
-  chip(document.getElementById("falta"),falta,"miss");
-  const linhas=cv.split(/\n+/).map(s=>s.trim()).filter(s=>s.length>15)
-    .map(s=>({s,n:tenho.filter(w=>norm(s).includes(w)).length}))
-    .filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,8);
-  document.getElementById("linhas").innerHTML=linhas.length?linhas.map(x=>"<li>"+x.s.replace(/</g,"&lt;")+"</li>").join(""):'<li class="hint">Nenhuma linha combina ainda. Acrescenta provas reais das competências em falta.</li>';
-  const topo=linhas.map(x=>"• "+x.s).join("\n");
-  document.getElementById("afiada").textContent=
-    "PONTOS FORTES PARA ESTA VAGA (do meu CV, para colocar no topo)\n"+(topo||"• (acrescentar provas reais)")+
-    "\n\nA REFORÇAR SE FOR VERDADE\n"+(falta.length?falta.map(w=>"• "+w+": onde usei, quando, resultado").join("\n"):"• Nada em falta nos termos principais.")+
-    "\n\n--- CURRÍCULO ORIGINAL ---\n"+cv;
-  document.getElementById("resultado").hidden=false;
-  document.getElementById("resultado").scrollIntoView({behavior:"smooth"});
-  window._prompt="Reescreve o meu currículo ajustado a esta vaga, usando SOMENTE factos do meu currículo original. Não inventes experiência, datas nem competências. Destaca no topo o que combina com a vaga e mantém tudo verdadeiro e enxuto.\n\nVAGA:\n"+vaga+"\n\nMEU CURRÍCULO:\n"+cv;
+  const vaga=$("vaga").value.trim(),cv=$("cv").value.trim();
+  if(vaga.length<80){$("erro").textContent="Falta a vaga: cole o link e toque em “Preparar currículo para esta vaga”, ou cole a descrição da vaga na alternativa.";return false;}
+  if(cv.length<80){$("erro").textContent="Falta seu currículo: importe o arquivo (PDF, .txt ou .md) ou cole o texto.";return false;}
+  $("erro").textContent="";
+  estado.kw=keywords(vaga);
+  estado.confirmados={};
+  estado.analisado=true;
+  $("finalCv").value=cv;
+  estado.sugestoes=gerarSugestoesLocais();
+  $("resultado").hidden=false;
+  renderMatch();renderSugestoes();renderPrevia();
+  $("resultado").scrollIntoView({behavior:"smooth"});
+  return true;
 }
-document.getElementById("analisar").onclick=analisar;
-document.getElementById("exemplo").onclick=()=>{
-  document.getElementById("vaga").value="Procuramos técnico de suporte helpdesk para atendimento em português por telefone e chat. Requisitos: experiência com suporte remoto, registo de tickets, Windows, redes, SQL básico, documentação de procedimentos e trabalho em equipa. Valorizamos HL7 e SAP.";
-  document.getElementById("cv").value="Técnico de suporte com experiência em helpdesk por telefone e chat em português.\nSuporte remoto a utilizadores Windows, registo e acompanhamento de tickets.\nDocumentação de procedimentos e base de conhecimento.\nConhecimentos de SQL e redes locais.\nTrabalho em equipa com escalamento para nível 2.";
+function renderPrevia(){
+  const texto=$("finalCv").value||"";
+  const linhas=texto.split(/\n/);
+  let html="",emLista=false,primeira=true;
+  const fecharLista=()=>{if(emLista){html+="</ul>";emLista=false;}};
+  for(const bruta of linhas){
+    const l=bruta.trim();
+    if(!l){fecharLista();continue;}
+    if(primeira){html+="<h1>"+esc(l)+"</h1>";primeira=false;continue;}
+    const ehTitulo=l.length<=60&&l===l.toUpperCase()&&/[A-ZÀ-Ú]/.test(l);
+    if(ehTitulo){fecharLista();html+="<h2>"+esc(l)+"</h2>";continue;}
+    if(/^[•\-*]\s+/.test(l)){if(!emLista){html+="<ul>";emLista=true;}html+="<li>"+esc(l.replace(/^[•\-*]\s+/,""))+"</li>";continue;}
+    fecharLista();html+="<p>"+esc(l)+"</p>";
+  }
+  fecharLista();
+  const p=$("previa");
+  p.className="previa modelo-"+estado.modelo;
+  p.innerHTML=html||'<p class="hint">A prévia aparece aqui depois da análise.</p>';
+}
+function baixar(nome,texto,tipo){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));
+  a.download=nome;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+async function copiar(texto,btn){
+  const original=btn.textContent;
+  try{await navigator.clipboard.writeText(texto);btn.textContent="Copiado ✓";setTimeout(()=>btn.textContent=original,2000);}
+  catch(e){$("erro").textContent="Não consegui copiar automaticamente. Selecione o texto e copie manualmente.";}
+}
+
+$("analisar").onclick=async()=>{
+  const link=$("linkVaga").value.trim();
+  if(link&&$("vaga").value.trim().length<80){
+    const leu=await lerLinkVaga(link);
+    if(!leu)return;
+  }
   analisar();
 };
-async function copiar(texto,btn){try{await navigator.clipboard.writeText(texto);btn.textContent="Copiado ✓";setTimeout(()=>btn.textContent=btn.dataset.t,2000);}catch(e){document.getElementById("erro").textContent="Não consegui copiar automaticamente. Seleciona o texto e copia manualmente.";}}
-const bc=document.getElementById("copiar");bc.dataset.t=bc.textContent;bc.onclick=()=>copiar(document.getElementById("afiada").textContent,bc);
-const bp=document.getElementById("prompt");bp.dataset.t=bp.textContent;bp.onclick=()=>copiar(window._prompt||"",bp);
-function baixar(nome,texto,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
-document.getElementById("baixar").onclick=()=>baixar("curriculo-afiado.md",document.getElementById("afiada").textContent,"text/markdown");
-document.getElementById("exportar").onclick=()=>baixar("curriculo-afiado-dados.json",JSON.stringify({vaga:document.getElementById("vaga").value,cv:document.getElementById("cv").value},null,2),"application/json");
-document.getElementById("importarBtn").onclick=()=>document.getElementById("importar").click();
-document.getElementById("importar").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());document.getElementById("vaga").value=d.vaga||"";document.getElementById("cv").value=d.cv||"";analisar();}catch(_){document.getElementById("erro").textContent="Ficheiro inválido. Importa um JSON exportado por esta ferramenta.";}};
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
-</script>
-<script>
-window.mannotecTarefaIA=async()=>{
-  const vaga=(document.getElementById("vaga")||{}).value||"".trim(),cv=(document.getElementById("cv")||{}).value||"".trim();
-  if(!vaga||!cv)throw new Error("Cola primeiro a vaga e o teu CV.");
-  return mannotecIA.groq("Reescreve este CV adaptado à vaga, em português, pronto a enviar. Regras: usa SÓ experiência e factos que estão no CV; nunca inventes empresas, datas, funções ou qualificações; destaca primeiro o que a vaga pede; sê conciso (1 página). No fim, lista separada: 'O que a vaga pede e o CV não comprova:' com os pontos em falta.\n\nVAGA:\n"+vaga+"\n\nCV:\n"+cv);
+$("exemplo").onclick=()=>{
+  $("linkVaga").value="";
+  $("linkStatus").textContent="Exemplo inventado só para testar a ferramenta — não é uma vaga nem uma pessoa real.";
+  $("vaga").value="Procuramos técnico de suporte helpdesk para atendimento em português por telefone e chat. Requisitos: experiência com suporte remoto, registro de tickets, Windows, redes, SQL básico, documentação de procedimentos e trabalho em equipe. Valorizamos conhecimento de HL7 e SAP, e boa comunicação com usuários.";
+  $("cv").value="Nome de Exemplo\nTécnico de suporte\n\nEXPERIÊNCIA\nAtendimento helpdesk por telefone e chat em português, com suporte remoto a usuários Windows.\nRegistro e acompanhamento de tickets até a solução.\nDocumentação de procedimentos e base de conhecimento da equipe.\nConhecimentos de SQL e redes locais.\nTrabalho em equipe, com escalamento para o nível 2 quando necessário.";
+  analisar();
 };
+$("reavaliar").onclick=()=>{renderMatch();renderPrevia();};
+$("finalCv").addEventListener("input",renderPrevia);
+$("modelos").onclick=e=>{
+  const b=e.target.closest?e.target.closest("[data-modelo]"):null;
+  if(!b)return;
+  estado.modelo=b.dataset.modelo;
+  for(const x of $("modelos").querySelectorAll("[data-modelo]"))x.setAttribute("aria-pressed",x===b?"true":"false");
+  renderPrevia();
+};
+$("sugestoes").onclick=e=>{
+  const b=e.target.closest?e.target.closest("[data-acao]"):null;
+  if(!b)return;
+  const s=estado.sugestoes[Number(b.dataset.i)];
+  if(!s||s.estado)return;
+  if(b.dataset.acao==="aceitar"){
+    if(s.posicao==="topo"){$("finalCv").value=s.depois+"\n\n"+$("finalCv").value;renderPrevia();}
+    else aplicarSugestao(s);
+    s.estado="aceita";
+  }else s.estado="recusada";
+  renderSugestoes();renderMatch();
+};
+$("falta").onclick=e=>{
+  const b=e.target.closest?e.target.closest("[data-acao='confirmar']"):null;
+  if(!b)return;
+  const termo=b.dataset.termo;
+  const caixa=$("falta").querySelector('[data-confirma="'+termo+'"]');
+  const provaEl=$("falta").querySelector('[data-prova="'+termo+'"]');
+  const prova=provaEl?provaEl.value.trim():"";
+  if(!caixa||!caixa.checked){$("erro").textContent="Só confirme se for verdade para você: marque a caixa de “"+termo+"”.";return;}
+  if(prova.length<10){$("erro").textContent="Escreva a prova de “"+termo+"” (onde e quando você usou), para entrar no currículo como fato, não como palavra solta.";return;}
+  $("erro").textContent="";
+  estado.confirmados[termo]=prova;
+  estado.sugestoes.push({titulo:"Adicionar “"+termo+"” com a sua prova",antes:"",depois:"• "+termo+": "+prova,motivo:"Texto que você mesmo confirmou e escreveu. Aceite para entrar no currículo final.",confirmar:true});
+  renderMatch();renderSugestoes();
+  $("sugestoes").scrollIntoView({behavior:"smooth"});
+};
+$("imprimir").onclick=()=>{
+  renderPrevia();
+  $("printWrap").innerHTML=$("previa").outerHTML;
+  window.print();
+};
+$("baixarTxt").onclick=()=>baixar("curriculo.txt",$("finalCv").value,"text/plain;charset=utf-8");
+$("baixarMd").onclick=()=>baixar("curriculo.md",$("finalCv").value,"text/markdown;charset=utf-8");
+$("copiarFinal").onclick=e=>copiar($("finalCv").value,e.target);
+$("exportar").onclick=()=>baixar("curriculo-afiado-dados.json",JSON.stringify({linkVaga:$("linkVaga").value,vaga:$("vaga").value,cv:$("cv").value,finalCv:$("finalCv").value,confirmados:estado.confirmados,modelo:estado.modelo},null,2),"application/json");
+$("importarBtn").onclick=()=>$("importar").click();
+$("importar").onchange=async e=>{
+  try{
+    const d=JSON.parse(await e.target.files[0].text());
+    $("linkVaga").value=d.linkVaga||"";$("vaga").value=d.vaga||"";$("cv").value=d.cv||"";
+    if(analisar()&&d.finalCv){$("finalCv").value=d.finalCv;estado.confirmados=d.confirmados||{};renderMatch();renderPrevia();}
+  }catch(_){$("erro").textContent="Arquivo inválido. Importe um JSON exportado por esta ferramenta.";}
+};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
-
 <script>
+"use strict";
+/* Leitura do link da vaga e importação do currículo.
+   Sem bibliotecas de terceiros: só APIs do navegador.
+   O arquivo do currículo nunca sai do aparelho. */
+function textoDeHtml(html){
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  for(const el of doc.querySelectorAll("script,style,noscript,svg,nav,footer,header"))el.remove();
+  const texto=(doc.body?doc.body.textContent:"")||"";
+  return texto.replace(/[ \t]+/g," ").replace(/\n\s*\n\s*\n+/g,"\n\n").trim();
+}
+async function lerLinkVaga(link){
+  const status=document.getElementById("linkStatus");
+  let url;
+  try{url=new URL(link);}catch(e){status.textContent="Esse link não parece válido. Confira e tente de novo, ou cole a descrição da vaga.";return false;}
+  if(url.protocol!=="https:"&&url.protocol!=="http:"){status.textContent="Só aceito links http ou https. Cole a descrição da vaga na alternativa.";return false;}
+  status.textContent="Tentando ler a vaga pelo link…";
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),12000);
+  try{
+    const r=await fetch(url.href,{signal:ctrl.signal,headers:{"Accept":"text/html"}});
+    clearTimeout(timer);
+    if(!r.ok)throw new Error("http "+r.status);
+    const html=await r.text();
+    const texto=textoDeHtml(html);
+    if(texto.length<200)throw new Error("texto curto");
+    document.getElementById("vaga").value=texto.slice(0,30000);
+    status.textContent="Li a vaga pelo link ✓ Confira o texto na alternativa “cole a descrição” e corrija se veio algo errado.";
+    return true;
+  }catch(e){
+    clearTimeout(timer);
+    const ehLinkedIn=/(^|\.)linkedin\.com$/i.test(url.hostname);
+    status.textContent=ehLinkedIn
+      ?"O LinkedIn bloqueou a leitura automática deste link (é o comportamento normal dele). Abra a vaga, copie a descrição e cole na alternativa abaixo — o resto funciona igual."
+      :"Não consegui ler esse link (o site bloqueou ou demorou demais). Cole a descrição da vaga na alternativa abaixo — o resto funciona igual.";
+    return false;
+  }
+}
+
+/* PDF: extração de texto local, melhor esforço.
+   Lê os fluxos de conteúdo, descompacta FlateDecode com DecompressionStream
+   e recolhe o texto dos operadores Tj/TJ. PDF digitalizado (foto) não tem
+   texto para extrair: nesse caso devolve pouco e a interface avisa. */
+function decodificarPdfString(s){
+  let out="";
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(c==="\\"){
+      const n=s[++i];
+      if(n==="n")out+="\n";else if(n==="r")out+="\n";else if(n==="t")out+=" ";
+      else if(n==="("||n===")"||n==="\\")out+=n;
+      else if(n>="0"&&n<="7"){let oct=n;for(let k=0;k<2&&s[i+1]>="0"&&s[i+1]<="7";k++)oct+=s[++i];out+=String.fromCharCode(parseInt(oct,8));}
+      else if(n!==undefined)out+=n;
+    }else out+=c;
+  }
+  return out;
+}
+function decodificarPdfHex(hex){
+  hex=hex.replace(/\s+/g,"");
+  if(hex.length%2)hex+="0";
+  const bytes=[];
+  for(let i=0;i<hex.length;i+=2)bytes.push(parseInt(hex.slice(i,i+2),16));
+  if(bytes.length>=2&&bytes[0]===0xFE&&bytes[1]===0xFF){
+    let out="";for(let i=2;i+1<bytes.length;i+=2)out+=String.fromCharCode((bytes[i]<<8)|bytes[i+1]);
+    return out;
+  }
+  if(bytes.length>3&&bytes.filter(b=>b===0).length>bytes.length/3){
+    let out="";for(let i=0;i+1<bytes.length;i+=2)out+=String.fromCharCode((bytes[i]<<8)|bytes[i+1]);
+    return out;
+  }
+  return bytes.map(b=>String.fromCharCode(b)).join("");
+}
+function textoDoFluxoPdf(fluxo){
+  let out="";
+  const re=/\((?:\\.|[^()\\])*\)\s*(?:Tj|'|")|\[(?:[^\]])*\]\s*TJ|<([0-9A-Fa-f\s]+)>\s*Tj|\b(?:Td|TD|T\*)\b/g;
+  let m;
+  while((m=re.exec(fluxo))!==null){
+    const tok=m[0];
+    if(/^(Td|TD|T\*)$/.test(tok)){out+="\n";continue;}
+    if(m[1]!==undefined){out+=decodificarPdfHex(m[1]);continue;}
+    if(tok.startsWith("[")){
+      for(const parte of tok.matchAll(/\((?:\\.|[^()\\])*\)|<([0-9A-Fa-f\s]+)>/g)){
+        out+=parte[1]!==undefined?decodificarPdfHex(parte[1]):decodificarPdfString(parte[0].slice(1,-1));
+      }
+      continue;
+    }
+    const ini=tok.indexOf("("),fim=tok.lastIndexOf(")");
+    out+=decodificarPdfString(tok.slice(ini+1,fim));
+  }
+  return out;
+}
+async function descompactar(bytes){
+  for(const formato of ["deflate","deflate-raw"]){
+    try{
+      const ds=new DecompressionStream(formato);
+      const stream=new Blob([bytes]).stream().pipeThrough(ds);
+      const buf=await new Response(stream).arrayBuffer();
+      return new Uint8Array(buf);
+    }catch(e){/* tenta o próximo formato */}
+  }
+  return null;
+}
+async function extrairTextoPdf(arrayBuffer){
+  const bytes=new Uint8Array(arrayBuffer);
+  let bruto="";
+  for(let i=0;i<bytes.length;i+=8192)bruto+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  if(!bruto.startsWith("%PDF"))throw new Error("não é PDF");
+  const partes=[];
+  let pos=0;
+  while(true){
+    const ini=bruto.indexOf("stream",pos);
+    if(ini<0)break;
+    let dadosIni=ini+6;
+    if(bruto[dadosIni]==="\r")dadosIni++;
+    if(bruto[dadosIni]==="\n")dadosIni++;
+    const fim=bruto.indexOf("endstream",dadosIni);
+    if(fim<0)break;
+    let dadosFim=fim;
+    while(dadosFim>dadosIni&&(bruto[dadosFim-1]==="\n"||bruto[dadosFim-1]==="\r"))dadosFim--;
+    const cabecalho=bruto.slice(Math.max(0,ini-400),ini);
+    const dados=bytes.subarray(dadosIni,dadosFim);
+    let fluxo=null;
+    if(/FlateDecode/.test(cabecalho)){
+      const aberto=await descompactar(dados);
+      if(aberto){fluxo="";for(let i=0;i<aberto.length;i+=8192)fluxo+=String.fromCharCode.apply(null,aberto.subarray(i,i+8192));}
+    }else if(!/Filter/.test(cabecalho)){
+      fluxo=bruto.slice(dadosIni,dadosFim);
+    }
+    if(fluxo&&(fluxo.includes("Tj")||fluxo.includes("TJ")))partes.push(textoDoFluxoPdf(fluxo));
+    pos=fim+9;
+  }
+  return partes.join("\n").replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").trim();
+}
+
+document.getElementById("importarCvBtn").onclick=()=>document.getElementById("importarCv").click();
+document.getElementById("importarCv").onchange=async e=>{
+  const f=e.target.files[0];
+  const status=document.getElementById("cvStatus");
+  if(!f)return;
+  const nome=f.name.toLowerCase();
+  try{
+    if(nome.endsWith(".txt")||nome.endsWith(".md")||f.type.startsWith("text/")){
+      const texto=(await f.text()).trim();
+      if(texto.length<40)throw new Error("curto");
+      document.getElementById("cv").value=texto;
+      status.textContent="Currículo importado ✓ Confira o texto na alternativa “cole o texto” antes de analisar.";
+    }else if(nome.endsWith(".pdf")||f.type==="application/pdf"){
+      status.textContent="Lendo o PDF no seu aparelho…";
+      const texto=await extrairTextoPdf(await f.arrayBuffer());
+      if(texto.length<80){
+        status.textContent="Não consegui tirar texto deste PDF (pode ser foto/digitalizado ou protegido). Cole o texto do currículo na alternativa abaixo.";
+        return;
+      }
+      document.getElementById("cv").value=texto;
+      status.textContent="Texto tirado do PDF ✓ Confira e corrija o que vier trocado antes de analisar.";
+    }else{
+      status.textContent="Formato não aceito. Envie PDF, .txt ou .md — ou cole o texto.";
+    }
+  }catch(err){
+    status.textContent="Não consegui ler esse arquivo. Cole o texto do currículo na alternativa abaixo.";
+  }
+  e.target.value="";
+};
+window.CVAFIADO={extrairTextoPdf,textoDoFluxoPdf,lerLinkVaga};
+</script>
+<script>
+"use strict";
+/* IA opcional. Provedores e modelos iguais aos da versão anterior:
+   automático = Groq (currículo tem dados pessoais; Kilo pode treinar
+   com o que recebe, por isso só entra se a pessoa escolher, com aviso).
+   A IA devolve sugestões em JSON; cada uma é aceita/recusada à mão.
+   Se a resposta vier malformada, mostramos o erro e o texto cru —
+   nada é aplicado automaticamente. */
 (function(){
 const PROVEDOR="groq",MODELO="openai/gpt-oss-120b",MODELO_VISAO="qwen/qwen3.8-27b";
 const ENDPOINTS={groq:"https://api.groq.com/openai/v1/chat/completions",
   openrouter:"https://openrouter.ai/api/v1/chat/completions",
   gemini:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
   kilo:"https://api.kilo.ai/api/gateway/chat/completions"};
-const $i=id=>document.getElementById(id);
 const GENERICOS={groq:["openai/gpt-oss-120b","qwen/qwen3.8-27b"],
   gemini:["gemini-2.5-flash-lite","gemini-2.5-flash-lite"],
   openrouter:["google/gemma-4-31b-it:free","google/gemma-4-31b-it:free"],
   kilo:["nvidia/nemotron-3.5-super-vl:free","nvidia/nemotron-3.5-super-vl:free"]};
+const $i=id=>document.getElementById(id);
 function escolhido(){const v=$i("iaProvedor").value;return v==="auto"?PROVEDOR:v;}
 function chaveLS(){return "mannotec_"+escolhido()+"_key";}
-function mostrarChave(){$i("iaChave").value=localStorage.getItem(chaveLS())||"";}
+function mostrarChave(){
+  $i("iaChave").value=localStorage.getItem(chaveLS())||"";
+  $i("kiloAviso").hidden=escolhido()!=="kilo";
+}
 mostrarChave();
 $i("iaProvedor").onchange=mostrarChave;
 $i("iaGuardar").onclick=()=>{
   const k=$i("iaChave").value.trim();
-  if(!k){$i("iaErro").textContent="Cola primeiro a chave.";return;}
+  if(!k){$i("iaErro").textContent="Cole primeiro a chave.";return;}
   localStorage.setItem(chaveLS(),k);
   $i("iaErro").textContent="";$i("iaGuardar").textContent="Chave guardada ✓";
   setTimeout(()=>$i("iaGuardar").textContent="Guardar chave neste aparelho",2000);
 };
-async function ia(prompt,imagemDataUrl){
+async function ia(prompt){
   const prov=escolhido();
   const k=($i("iaChave").value.trim()||localStorage.getItem(chaveLS())||"");
-  if(!k&&prov!=="kilo")throw new Error("Falta a chave "+prov+". Cola-a acima — fica só neste aparelho.");
+  if(!k&&prov!=="kilo")throw new Error("Falta a chave do "+prov+". Cole acima — fica só neste aparelho. A análise grátis acima funciona sem chave.");
   if(k)localStorage.setItem(chaveLS(),k);
-  const modelo=prov===PROVEDOR?(imagemDataUrl?MODELO_VISAO:MODELO):GENERICOS[prov][imagemDataUrl?1:0];
-  const conteudo=imagemDataUrl?[{type:"text",text:prompt},{type:"image_url",image_url:{url:imagemDataUrl}}]:prompt;
+  const modelo=prov===PROVEDOR?MODELO:GENERICOS[prov][0];
   const r=await fetch(ENDPOINTS[prov],{
     method:"POST",
     headers:Object.assign({"Content-Type":"application/json"},k?{"Authorization":"Bearer "+k}:{}),
     body:JSON.stringify({model:modelo,
-      messages:[{role:"system",content:"Responde em português. Usa o teu conhecimento geral real (lugares, práticas, faixas de custo) para ajudar; nunca inventes dados do utilizador, preços exatos, horários exatos nem qualificações. Custos e horários vão como estimativas em intervalos, assinalados para confirmar. Se faltar um dado essencial do utilizador, assume a opção mais comum, diz a suposição numa linha e entrega o resultado mesmo assim — não recuses nem devolvas só perguntas."},
-                {role:"user",content:conteudo}],temperature:0.4})
+      messages:[{role:"system",content:"Responde em português do Brasil. Regra absoluta: nunca inventes experiência, empresas, datas, funções ou qualificações da pessoa. Usa somente fatos que estejam no currículo fornecido ou que a pessoa confirmou explicitamente. Se algo que a vaga pede não estiver no currículo, isso vai para a lista de faltas — nunca entra no texto como se fosse verdade."},
+                {role:"user",content:prompt}],temperature:0.3})
   });
   const d=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(prov+" respondeu "+r.status+": "+((d.error&&d.error.message)||"erro desconhecido")+(r.status===429?" (limite gratuito atingido; tenta mais tarde)":""));
-  return d.choices[0].message.content.trim();
+  if(!r.ok)throw new Error(prov+" respondeu "+r.status+": "+((d.error&&d.error.message)||"erro desconhecido")+(r.status===429?" (limite grátis atingido; tente mais tarde)":""));
+  const conteudo=d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;
+  if(!conteudo)throw new Error("O serviço de IA respondeu sem texto. Tente de novo.");
+  return conteudo.trim();
 }
-function fotoDataUrl(inputId){
-  const f=document.getElementById(inputId)&&document.getElementById(inputId).files[0];
-  if(!f)return Promise.resolve(null);
-  return new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(rd.result);rd.onerror=rej;rd.readAsDataURL(f);});
+function montarPrompt(){
+  const vaga=$i("vaga").value.trim();
+  const cv=($i("finalCv").value.trim()||$i("cv").value.trim());
+  const pedido=$i("iaPedido").value.trim();
+  const modo=$i("iaModo").value;
+  const confirmados=Object.entries((window.estadoConfirmados||{})).map(([t,p])=>"- "+t+": "+p).join("\n");
+  return "Você ajuda a ajustar um currículo a uma vaga, sem inventar nada.\n"+
+  "MODO: "+(modo==="sugerir"
+    ?"SUGERIR DETALHES PARA CONFIRMAR. Você pode sugerir detalhes típicos da função, mas cada sugestão desse tipo leva \"confirmar\": true e o texto começa com \"[confirme se é verdade] \". Nunca apresente detalhe sugerido como fato."
+    :"REFINAR O QUE JÁ EXISTE. Só reescreva, resuma ou reordene fatos que já estão no currículo. \"confirmar\": false em tudo.")+"\n"+
+  (pedido?"PEDIDO DA PESSOA: "+pedido+"\n":"")+
+  "Responda SOMENTE com JSON válido, sem texto fora dele, neste formato exato:\n"+
+  "{\"sugestoes\":[{\"titulo\":\"...\",\"antes\":\"trecho exato do currículo atual, ou vazio se for acréscimo\",\"depois\":\"texto novo\",\"motivo\":\"por que ajuda nesta vaga\",\"confirmar\":false}],\"em_falta\":[\"o que a vaga pede e o currículo não comprova\"]}\n"+
+  "Máximo 6 sugestões. O campo \"antes\" tem de ser cópia exata de um trecho do currículo atual para a troca ser automática; se não houver trecho, deixe vazio.\n\n"+
+  "VAGA:\n"+vaga+"\n\nCURRÍCULO ATUAL:\n"+cv+
+  (confirmados?"\n\nFATOS QUE A PESSOA CONFIRMOU (pode usar):\n"+confirmados:"");
 }
-window.mannotecIA={groq:ia,ia,fotoDataUrl};
+function interpretarRespostaIA(texto){
+  const ini=texto.indexOf("{"),fim=texto.lastIndexOf("}");
+  if(ini<0||fim<=ini)throw new Error("sem JSON");
+  const d=JSON.parse(texto.slice(ini,fim+1));
+  if(!d||!Array.isArray(d.sugestoes))throw new Error("sem lista de sugestões");
+  const sugestoes=d.sugestoes.filter(s=>s&&typeof s.depois==="string"&&s.depois.trim()).slice(0,6).map(s=>({
+    titulo:String(s.titulo||"Sugestão da IA"),
+    antes:String(s.antes||""),
+    depois:String(s.depois),
+    motivo:String(s.motivo||""),
+    confirmar:s.confirmar===true||/^\[confirme se é verdade\]/i.test(String(s.depois))
+  }));
+  const emFalta=Array.isArray(d.em_falta)?d.em_falta.map(String):[];
+  return {sugestoes,emFalta};
+}
+let sugestoesIA=[];
+function renderSugestoesIA(){
+  const escS=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  $i("iaSugestoes").innerHTML=sugestoesIA.map((s,i)=>
+    '<div class="item"><h3>'+escS(s.titulo)+'</h3>'+
+    (s.confirmar?'<p class="aviso"><strong>Confirme se isto é verdade para você</strong> antes de aceitar. Se não for, recuse.</p>':"")+
+    (s.motivo?'<p class="hint">'+escS(s.motivo)+"</p>":"")+
+    '<div class="antesdepois"><div><p class="rotulo">Antes</p><pre>'+escS(s.antes||"(nada — é um acréscimo)")+'</pre></div>'+
+    '<div><p class="rotulo">Depois</p><pre>'+escS(s.depois)+"</pre></div></div>"+
+    (s.estado?'<p class="estado '+s.estado+'">'+(s.estado==="aceita"?"Aceita ✓":"Recusada")+"</p>":
+    '<div class="row"><button class="okb" type="button" data-ia-acao="aceitar" data-i="'+i+'">Aceitar</button>'+
+    '<button class="nob" type="button" data-ia-acao="recusar" data-i="'+i+'">Recusar</button></div>')+
+    "</div>").join("");
+}
+$i("iaSugestoes").onclick=e=>{
+  const b=e.target.closest?e.target.closest("[data-ia-acao]"):null;
+  if(!b)return;
+  const s=sugestoesIA[Number(b.dataset.i)];
+  if(!s||s.estado)return;
+  if(b.dataset.iaAcao==="aceitar"){
+    if($i("resultado").hidden){$i("iaErro").textContent="Faça primeiro a análise grátis acima, para existir o editor onde aplicar a sugestão.";return;}
+    let texto=$i("finalCv").value;
+    const depois=s.depois.replace(/^\[confirme se é verdade\]\s*/i,"");
+    if(s.antes&&texto.includes(s.antes))texto=texto.replace(s.antes,depois);
+    else texto=texto.replace(/\s+$/,"")+"\n\n"+depois+"\n";
+    $i("finalCv").value=texto;
+    s.estado="aceita";
+    $i("reavaliar").click();
+  }else s.estado="recusada";
+  renderSugestoesIA();
+};
 $i("iaBotao").onclick=async()=>{
-  const btn=$i("iaBotao");btn.disabled=true;const txt=btn.textContent;btn.textContent="IA a pensar…";
-  $i("iaErro").textContent="";
+  const btn=$i("iaBotao");btn.disabled=true;const txt=btn.textContent;btn.textContent="IA pensando…";
+  $i("iaErro").textContent="";$i("iaResultado").hidden=true;
   try{
-    const saida=await window.mannotecTarefaIA();
-    $i("iaResultado").textContent=saida;$i("iaResultado").hidden=false;$i("iaCopiar").hidden=false;
-    $i("iaResultado").scrollIntoView({behavior:"smooth"});
+    if($i("vaga").value.trim().length<80||($i("finalCv").value.trim()||$i("cv").value.trim()).length<80)
+      throw new Error("Cole primeiro a vaga e seu currículo (ou faça a análise grátis acima).");
+    const saida=await ia(montarPrompt());
+    let interpretado;
+    try{interpretado=interpretarRespostaIA(saida);}
+    catch(e){
+      $i("iaResultado").textContent=saida;$i("iaResultado").hidden=false;
+      throw new Error("A IA respondeu fora do formato combinado, então nada foi aplicado. O texto cru está abaixo para você ler e aproveitar manualmente se quiser.");
+    }
+    sugestoesIA=interpretado.sugestoes;
+    renderSugestoesIA();
+    if(interpretado.emFalta.length){
+      $i("iaResultado").textContent="O que a vaga pede e seu currículo não comprova (não invente; prepare-se para falar disso):\n"+interpretado.emFalta.map(x=>"• "+x).join("\n");
+      $i("iaResultado").hidden=false;
+    }
+    if(!sugestoesIA.length)$i("iaErro").textContent="A IA não trouxe sugestões aproveitáveis desta vez.";
+    $i("iaSugestoes").scrollIntoView({behavior:"smooth"});
   }catch(e){$i("iaErro").textContent=e.message;}
   btn.disabled=false;btn.textContent=txt;
 };
-$i("iaCopiar").onclick=async e=>{
-  try{await navigator.clipboard.writeText($i("iaResultado").textContent);e.target.textContent="Copiado ✓";setTimeout(()=>e.target.textContent="Copiar resultado da IA",2000);}catch(_){}
-};
+window.CVAFIADO_IA={montarPrompt,interpretarRespostaIA};
 })();
 </script>
 </body>
