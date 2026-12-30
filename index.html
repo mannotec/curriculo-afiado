@@ -71,8 +71,27 @@ footer{color:var(--mut);text-align:center;padding:8px 16px 28px;font-size:14px}
 .previa.modelo-classico{font-family:Georgia,'Times New Roman',serif;font-size:15.5px;line-height:1.55;text-align:left}
 .previa.modelo-classico h1{text-align:center;font-weight:600}
 .previa.modelo-classico h2{text-align:center;border-top:1px solid #bbb;border-bottom:1px solid #bbb;padding:4px 0}
+
+.passo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--acc2);color:#fff;font-size:16px;font-weight:700;margin-right:8px;vertical-align:-6px}
+.barra{height:12px;background:#e3ebf0;border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.barra>div{height:100%;background:var(--ok);border-radius:999px;transition:width .4s}
+.score{color:var(--ok)}
+body{padding-bottom:150px}
+.acoesFixas{position:fixed;left:0;right:0;bottom:64px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px;z-index:20}
+.acoesFixas button{width:100%;max-width:848px;display:block;margin:0 auto}
+nav.abas{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:21}
+nav.abas button{flex:1;background:none;color:var(--mut);border-radius:0;min-height:64px;font-size:14px;padding:8px 4px}
+nav.abas button[aria-selected=true]{color:var(--acc2);background:#e3f0f8}
+.histItem{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);margin:8px 0}
+.histItem .pct{font-weight:800;color:var(--ok);background:#e6f3ec;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.histItem .pct.baixa{color:var(--warn);background:#fdf0e2}
+.dica{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.dica h3{margin:0 0 6px;font-size:16px}
+.dica p{margin:0;color:var(--mut)}
 @page{size:A4;margin:16mm}
 @media print{
+.acoesFixas,nav.abas{display:none!important}
+body{padding-bottom:0}
   body{background:#fff}
   header,main,footer{display:none!important}
   #printWrap{display:block!important}
@@ -87,9 +106,10 @@ footer{color:var(--mut);text-align:center;padding:8px 16px 28px;font-size:14px}
 <p>Cole a vaga e seu currículo. A ferramenta mostra o que a vaga pede, o que seu currículo já prova e o que falta — <strong>sem inventar experiência</strong>. A análise básica é grátis e roda no seu aparelho: seu currículo não é enviado para servidor nenhum.</p>
 </header>
 <main>
+<div id="vistaAnalisar">
 
 <section class="card">
-<h2>1. Cole o link da vaga</h2>
+<h2><span class="passo">1</span>Cole o link da vaga</h2>
 <label for="linkVaga">Link da vaga (LinkedIn ou outro site)</label>
 <input class="grande" type="url" id="linkVaga" inputmode="url" placeholder="https://www.linkedin.com/jobs/view/…">
 <p class="status" id="linkStatus" role="status"></p>
@@ -103,7 +123,7 @@ footer{color:var(--mut);text-align:center;padding:8px 16px 28px;font-size:14px}
 </section>
 
 <section class="card">
-<h2>2. Envie seu currículo</h2>
+<h2><span class="passo">2</span>Envie seu currículo</h2>
 <div class="row" style="margin-top:0">
 <button class="sec" id="importarCvBtn" type="button">Importar currículo (PDF, .txt ou .md)</button>
 <input type="file" id="importarCv" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" hidden>
@@ -126,7 +146,9 @@ footer{color:var(--mut);text-align:center;padding:8px 16px 28px;font-size:14px}
 
 <section class="card" id="resultado" hidden>
 <h2>Resultado da análise</h2>
+<p class="rotulo">Prévia da compatibilidade</p>
 <div class="score" id="score"></div>
+<div class="barra" aria-hidden="true"><div id="barraMatch" style="width:0%"></div></div>
 <p id="resumo"></p>
 <p class="hint">Esta conta é só a cobertura da lista abaixo: quantos termos principais da vaga já aparecem no seu currículo. Não é nota de recrutador nem de sistema de triagem, e ninguém pode prometer isso. Ela só sobe quando você confirma experiência real que tinha esquecido de escrever.</p>
 
@@ -136,6 +158,9 @@ footer{color:var(--mut);text-align:center;padding:8px 16px 28px;font-size:14px}
 <h2>A vaga pede e o currículo não mostra</h2>
 <p class="hint">Se você tem alguma destas coisas de verdade, confirme e escreva a prova (onde e quando). Se não tem, deixe como está: não invente — prepare-se para falar disso na entrevista.</p>
 <div id="falta"></div>
+
+<h2>Dicas para esta vaga</h2>
+<div id="dicasResultado"></div>
 
 <h2>Sugestões de ajuste, uma a uma</h2>
 <p class="hint">Nada é aplicado sem você aceitar. Cada sugestão só reordena ou reescreve o que já existe no seu currículo, ou usa o que você confirmou acima.</p>
@@ -202,7 +227,25 @@ footer{color:var(--mut);text-align:center;padding:8px 16px 28px;font-size:14px}
 <pre id="iaResultado" hidden></pre>
 </section>
 
+</div>
+<section class="card" id="vistaHistorico" hidden>
+<h2>Histórico de análises</h2>
+<p class="hint">Salvo apenas neste aparelho, neste navegador. Nada é enviado para servidor. Toque numa análise para reabrir a vaga e o resultado. Você pode apagar quando quiser.</p>
+<div id="historicoLista"></div>
+<div class="row"><button class="sec" id="apagarHistorico" type="button">Apagar todo o histórico</button></div>
+</section>
+<section class="card" id="vistaDicas" hidden>
+<h2>Dicas para esta vaga</h2>
+<p class="hint">Dicas geradas no seu aparelho a partir dos termos que a última análise encontrou em falta. A regra continua a mesma: só inclua o que for verdade para você.</p>
+<div id="dicasLista"><p class="hint">Faça uma análise primeiro: as dicas aparecem aqui, direcionadas para aquela vaga.</p></div>
+</section>
 </main>
+<div class="acoesFixas"><button class="grande" id="analisarFixo" type="button">Preparar currículo para esta vaga</button></div>
+<nav class="abas" aria-label="Seções">
+<button type="button" data-aba="analisar" aria-selected="true">Analisar</button>
+<button type="button" data-aba="historico" aria-selected="false">Histórico</button>
+<button type="button" data-aba="dicas" aria-selected="false">Dicas</button>
+</nav>
 <footer>Um produto <a href="https://github.com/mannotec">Mannotec</a> · Contato: nascimentodeoliveirawellison@gmail.com</footer>
 <div id="printWrap" style="display:none" aria-hidden="true"></div>
 <script>
@@ -220,7 +263,7 @@ function keywords(text){
   }
   return Object.entries(freq).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,24).map(([w])=>w);
 }
-const estado={kw:[],confirmados:{},sugestoes:[],modelo:"simples",analisado:false};
+const estado={kw:[],confirmados:{},sugestoes:[],modelo:"simples",analisado:false,exemplo:false};
 
 function evidencia(termo,texto){
   const linhas=String(texto||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
@@ -242,6 +285,8 @@ function renderMatch(){
   const c=cobertura();
   const pct=c.total?Math.round(c.presentes.length/c.total*100):0;
   $("score").textContent=c.presentes.length+" de "+c.total+" termos ("+pct+"%)";
+  $("barraMatch").style.width=pct+"%";
+  renderDicas(c);
   $("resumo").textContent="Match por palavras-chave: seu currículo já mostra "+c.presentes.length+" dos "+c.total+" termos principais desta vaga.";
   const base=$("finalCv").value.trim()?$("finalCv").value:$("cv").value;
   $("tenho").innerHTML=c.presentes.length?c.presentes.map(w=>{
@@ -290,6 +335,56 @@ function gerarSugestoesLocais(){
   }
   return sug;
 }
+
+function gerarDicas(c){
+  const dicas=[];
+  for(const w of c.ausentes.slice(0,4)){
+    dicas.push({titulo:"Detalhe \u201C"+w+"\u201D, se for verdade",texto:"A vaga pede \u201C"+w+"\u201D e seu currículo não mostra essa palavra. Se você já usou isto em trabalho ou projeto real, inclua o termo na descrição dessa experiência, com onde e quando. Se não usou, não invente: prepare uma resposta honesta para a entrevista."});
+  }
+  if(c.presentes.length){
+    dicas.push({titulo:"Mostre prova dos termos que você já tem",texto:"Termos como "+c.presentes.slice(0,3).map(w=>"\u201C"+w+"\u201D").join(", ")+" já estão no seu texto. Reforce cada um com um resultado concreto: números, prazos ou tamanho da equipe, só com fatos reais."});
+  }
+  dicas.push({titulo:"Espelhe o título da vaga",texto:"Se o seu cargo anterior é equivalente ao título anunciado, escreva os dois nomes juntos na experiência. Isso ajuda quem lê e os sistemas de triagem a ligarem o seu histórico à vaga, sem mudar a verdade."});
+  return dicas;
+}
+function renderDicas(c){
+  const html=gerarDicas(c).map(d=>'<div class="dica"><h3>'+esc(d.titulo)+'</h3><p>'+esc(d.texto)+'</p></div>').join("");
+  $("dicasResultado").innerHTML=html;
+  $("dicasLista").innerHTML=html;
+}
+const HIST_KEY="mannotec_ca_historico";
+function lerHistorico(){try{return JSON.parse(localStorage.getItem(HIST_KEY)||"[]");}catch(e){return[];}}
+function tituloVaga(){
+  const link=$("linkVaga").value.trim();
+  const linhas=$("vaga").value.split(/\n+/).map(s=>s.trim()).filter(s=>s.length>8);
+  if(linhas.length)return linhas[0].slice(0,90);
+  if(link){try{return new URL(link).hostname;}catch(e){return link.slice(0,90);}}
+  return "Vaga sem título";
+}
+function guardarHistorico(){
+  const c=cobertura();
+  const pct=c.total?Math.round(c.presentes.length/c.total*100):0;
+  const item={data:new Date().toISOString(),titulo:tituloVaga(),link:$("linkVaga").value.trim(),pct,presentes:c.presentes.length,total:c.total,faltam:c.ausentes,vaga:$("vaga").value,cv:$("cv").value};
+  const hist=[item].concat(lerHistorico().filter(h=>!(h.titulo===item.titulo&&h.pct===item.pct))).slice(0,30);
+  try{localStorage.setItem(HIST_KEY,JSON.stringify(hist));}catch(e){}
+  renderHistorico();
+}
+function renderHistorico(){
+  const hist=lerHistorico();
+  $("historicoLista").innerHTML=hist.length?hist.map((h,i)=>{
+    const d=new Date(h.data);
+    const data=isNaN(d)?"":d.toLocaleDateString("pt-BR");
+    return '<button class="histItem" type="button" data-hist="'+i+'"><span><strong>'+esc(h.titulo)+'</strong><br><span class="hint">'+esc(data)+" · "+h.presentes+" de "+h.total+' termos</span></span><span class="pct'+(h.pct<70?" baixa":"")+'">'+h.pct+'%</span></button>';
+  }).join(""):'<p class="hint">Ainda não há análises guardadas. Faça a primeira e ela aparece aqui.</p>';
+}
+function mostrarAba(nome){
+  $("vistaAnalisar").hidden=nome!=="analisar";
+  $("vistaHistorico").hidden=nome!=="historico";
+  $("vistaDicas").hidden=nome!=="dicas";
+  for(const b of document.querySelectorAll("[data-aba]"))b.setAttribute("aria-selected",b.dataset.aba===nome?"true":"false");
+  if(nome==="historico")renderHistorico();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 function analisar(){
   const vaga=$("vaga").value.trim(),cv=$("cv").value.trim();
   if(vaga.length<80){$("erro").textContent="Falta a vaga: cole o link e toque em “Preparar currículo para esta vaga”, ou cole a descrição da vaga na alternativa.";return false;}
@@ -302,6 +397,7 @@ function analisar(){
   estado.sugestoes=gerarSugestoesLocais();
   $("resultado").hidden=false;
   renderMatch();renderSugestoes();renderPrevia();
+  if(!estado.exemplo)guardarHistorico();
   $("resultado").scrollIntoView({behavior:"smooth"});
   return true;
 }
@@ -337,6 +433,7 @@ async function copiar(texto,btn){
 }
 
 $("analisar").onclick=async()=>{
+  estado.exemplo=false;
   const link=$("linkVaga").value.trim();
   if(link&&$("vaga").value.trim().length<80){
     const leu=await lerLinkVaga(link);
@@ -345,12 +442,32 @@ $("analisar").onclick=async()=>{
   analisar();
 };
 $("exemplo").onclick=()=>{
+  estado.exemplo=true;
   $("linkVaga").value="";
   $("linkStatus").textContent="Exemplo inventado só para testar a ferramenta — não é uma vaga nem uma pessoa real.";
   $("vaga").value="Procuramos técnico de suporte helpdesk para atendimento em português por telefone e chat. Requisitos: experiência com suporte remoto, registro de tickets, Windows, redes, SQL básico, documentação de procedimentos e trabalho em equipe. Valorizamos conhecimento de HL7 e SAP, e boa comunicação com usuários.";
   $("cv").value="Nome de Exemplo\nTécnico de suporte\n\nEXPERIÊNCIA\nAtendimento helpdesk por telefone e chat em português, com suporte remoto a usuários Windows.\nRegistro e acompanhamento de tickets até a solução.\nDocumentação de procedimentos e base de conhecimento da equipe.\nConhecimentos de SQL e redes locais.\nTrabalho em equipe, com escalamento para o nível 2 quando necessário.";
   analisar();
 };
+$("analisarFixo").onclick=()=>{mostrarAba("analisar");$("analisar").click();};
+for(const b of document.querySelectorAll("[data-aba]"))b.onclick=()=>mostrarAba(b.dataset.aba);
+$("historicoLista").onclick=e=>{
+  const b=e.target.closest?e.target.closest("[data-hist]"):null;
+  if(!b)return;
+  const h=lerHistorico()[Number(b.dataset.hist)];
+  if(!h)return;
+  estado.exemplo=false;
+  $("linkVaga").value=h.link||"";
+  $("vaga").value=h.vaga||"";
+  $("cv").value=h.cv||"";
+  mostrarAba("analisar");
+  analisar();
+};
+$("apagarHistorico").onclick=()=>{
+  try{localStorage.removeItem(HIST_KEY);}catch(e){}
+  renderHistorico();
+};
+renderHistorico();
 $("reavaliar").onclick=()=>{renderMatch();renderPrevia();};
 $("finalCv").addEventListener("input",renderPrevia);
 $("modelos").onclick=e=>{
