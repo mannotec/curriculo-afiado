@@ -74,13 +74,22 @@ footer{color:var(--mut);text-align:center;padding:8px 16px 28px;font-size:14px}
 
 .passo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--acc2);color:#fff;font-size:16px;font-weight:700;margin-right:8px;vertical-align:-6px}
 .barra{height:12px;background:#e3ebf0;border-radius:999px;overflow:hidden;margin:10px 0 4px}
-.barra>div{height:100%;background:var(--ok);border-radius:999px;transition:width .4s}
+.barra>div{height:100%;width:100%;background:var(--ok);border-radius:999px;transform:scaleX(0);transform-origin:left;transition:transform 400ms cubic-bezier(0.23,1,0.32,1)}
 .score{color:var(--ok)}
 body{padding-bottom:175px}
 :focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #iaCard summary{cursor:pointer;min-height:44px;font-weight:700}
 #iaCard summary h2{display:inline}
+button{transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+button:active{transform:scale(0.97)}
+@keyframes entrar{from{opacity:0;transform:translateY(8px)}}
+#resultado:not([hidden]){animation:entrar 200ms cubic-bezier(0.23,1,0.32,1)}
+@media (prefers-reduced-motion: reduce){
+.barra>div{transition:none}
+button{transition:none}button:active{transform:none}
+#resultado:not([hidden]){animation:none}
+}
 .acoesFixas{position:fixed;left:0;right:0;bottom:64px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px;z-index:20}
 .acoesFixas button{width:100%;max-width:848px;display:block;margin:0 auto}
 nav.abas{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:21}
@@ -153,7 +162,7 @@ body{padding-bottom:0}
 <h2>Resultado da análise</h2>
 <p class="rotulo">Prévia da compatibilidade</p>
 <div class="score" id="score"></div>
-<div class="barra" aria-hidden="true"><div id="barraMatch" style="width:0%"></div></div>
+<div class="barra" aria-hidden="true"><div id="barraMatch"></div></div>
 <p id="resumo"></p>
 <p class="hint">Esta conta é só a cobertura da lista abaixo: quantos termos principais da vaga já aparecem no seu currículo. Não é nota de recrutador nem de sistema de triagem, e ninguém pode prometer isso. Ela só sobe quando você confirma experiência real que tinha esquecido de escrever.</p>
 
@@ -259,6 +268,8 @@ body{padding-bottom:0}
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+const movimentoReduzido=window.matchMedia("(prefers-reduced-motion: reduce)");
+const comportamentoScroll=()=>movimentoReduzido.matches?"auto":"smooth";
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const STOP=new Set(("a o e de da do das dos em no na nos nas um uma uns umas para por com sem que se ao aos pelo pela pelos pelas como mais muito ja ser sao foi ter tem este esta estes estas isso esse essa ou mas tambem quando onde seu sua seus suas nosso nossa voce ele ela eles elas sobre entre apos ate desde durante the and or of to in for with on at by an is are be will you your we our this that as from have has experience work team job role anos ano experiencia vaga candidato candidata requisitos responsabilidade responsabilidades funcao funcoes empresa oportunidade procuramos busca buscamos perfil conhecimentos conhecimento capacidade habilidades incluindo include including required requirements boa bom cargo dia dias mes meses valorizamos valoriza nivel area forma parte todas todos cada atuar atividades rotina rotinas minimo minima desejavel diferencial plus").split(/\s+/));
@@ -300,7 +311,7 @@ function renderMatch(){
   const c=cobertura();
   const pct=c.total?Math.round(c.presentes.length/c.total*100):0;
   $("score").textContent=c.presentes.length+" de "+c.total+" termos ("+pct+"%)";
-  $("barraMatch").style.width=pct+"%";
+  $("barraMatch").style.transform="scaleX("+(pct/100)+")";
   renderDicas(c);
   $("resumo").textContent="Match por palavras-chave: seu currículo já mostra "+c.presentes.length+" dos "+c.total+" termos principais desta vaga.";
   const base=$("finalCv").value.trim()?$("finalCv").value:$("cv").value;
@@ -399,10 +410,10 @@ function mostrarAba(nome){
   for(const b of document.querySelectorAll("[data-aba]"))b.setAttribute("aria-selected",b.dataset.aba===nome?"true":"false");
   document.querySelector(".acoesFixas").style.display=nome==="analisar"?"":"none";
   if(nome==="historico")renderHistorico();
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0,behavior:comportamentoScroll()});
 }
 function anunciar(msg){const a=$("anuncio");if(a){a.textContent="";setTimeout(()=>a.textContent=msg,30);}}
-function mostrarErro(msg){const e=$("erro");e.textContent=msg;e.scrollIntoView({behavior:"smooth",block:"center"});e.focus({preventScroll:true});}
+function mostrarErro(msg){const e=$("erro");e.textContent=msg;e.scrollIntoView({behavior:comportamentoScroll(),block:"center"});e.focus({preventScroll:true});}
 function analisar(){
   const vaga=$("vaga").value.trim(),cv=$("cv").value.trim();
   if(vaga.length<80){mostrarErro("Falta a vaga: cole o link e toque em “Preparar currículo para esta vaga”, ou cole a descrição da vaga na alternativa.");return false;}
@@ -417,7 +428,7 @@ function analisar(){
   renderMatch();renderSugestoes();renderPrevia();
   const cFim=cobertura();anunciar("Análise pronta: seu currículo já mostra "+cFim.presentes.length+" de "+cFim.total+" termos principais da vaga.");
   if(!estado.exemplo)guardarHistorico();
-  $("resultado").scrollIntoView({behavior:"smooth"});
+  $("resultado").scrollIntoView({behavior:comportamentoScroll()});
   return true;
 }
 function renderPrevia(){
@@ -533,7 +544,7 @@ $("falta").onclick=e=>{
   estado.confirmados[termo]=prova;
   estado.sugestoes.push({titulo:"Adicionar “"+termo+"” com a sua prova",antes:"",depois:"• "+termo+": "+prova,motivo:"Texto que você mesmo confirmou e escreveu. Aceite para entrar no currículo final.",confirmar:true});
   renderMatch();renderSugestoes();
-  $("sugestoes").scrollIntoView({behavior:"smooth"});
+  $("sugestoes").scrollIntoView({behavior:comportamentoScroll()});
 };
 $("imprimir").onclick=()=>{
   renderPrevia();
@@ -862,7 +873,7 @@ $i("iaBotao").onclick=async()=>{
       $i("iaResultado").hidden=false;
     }
     if(!sugestoesIA.length)$i("iaErro").textContent="A IA não trouxe sugestões aproveitáveis desta vez.";
-    $i("iaSugestoes").scrollIntoView({behavior:"smooth"});
+    $i("iaSugestoes").scrollIntoView({behavior:comportamentoScroll()});
   }catch(e){$i("iaErro").textContent=e.message;}
   btn.disabled=false;btn.textContent=txt;
 };
