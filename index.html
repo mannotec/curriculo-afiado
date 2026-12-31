@@ -76,7 +76,11 @@ footer{color:var(--mut);text-align:center;padding:8px 16px 28px;font-size:14px}
 .barra{height:12px;background:#e3ebf0;border-radius:999px;overflow:hidden;margin:10px 0 4px}
 .barra>div{height:100%;background:var(--ok);border-radius:999px;transition:width .4s}
 .score{color:var(--ok)}
-body{padding-bottom:150px}
+body{padding-bottom:175px}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#iaCard summary{cursor:pointer;min-height:44px;font-weight:700}
+#iaCard summary h2{display:inline}
 .acoesFixas{position:fixed;left:0;right:0;bottom:64px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 16px;z-index:20}
 .acoesFixas button{width:100%;max-width:848px;display:block;margin:0 auto}
 nav.abas{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:21}
@@ -142,7 +146,8 @@ body{padding-bottom:0}
 <button class="grande" id="analisar" type="button">Preparar currículo para esta vaga</button>
 <button class="sec" id="exemplo" type="button">Ver com exemplo</button>
 </div>
-<p class="err" id="erro" role="alert"></p>
+<p class="err" id="erro" role="alert" tabindex="-1"></p>
+<p class="sr-only" id="anuncio" aria-live="polite"></p>
 
 <section class="card" id="resultado" hidden>
 <h2>Resultado da análise</h2>
@@ -167,7 +172,7 @@ body{padding-bottom:0}
 <div id="sugestoes"></div>
 
 <h2>Editor do currículo</h2>
-<p class="hint">Edite o texto, escolha o modelo e veja a prévia. O PDF sai igual à prévia. Depois de mudar qualquer coisa, toque em “Reavaliar” para atualizar a conta de match.</p>
+<p class="hint">Edite o texto, escolha o modelo e veja a prévia. O PDF sai igual à prévia. A conta de match atualiza sozinha enquanto você edita.</p>
 <textarea class="final" id="finalCv" aria-label="Currículo final editável"></textarea>
 <div class="row">
 <button class="sec" id="reavaliar" type="button">Reavaliar match</button>
@@ -182,20 +187,21 @@ body{padding-bottom:0}
 <div class="previa modelo-simples" id="previa" aria-label="Prévia do currículo"></div>
 <div class="row">
 <button id="imprimir" type="button">Baixar em PDF (imprimir)</button>
-<button class="sec" id="baixarTxt" type="button">Baixar texto (.txt)</button>
-<button class="sec" id="baixarMd" type="button">Baixar .md</button>
+<button class="sec" id="baixarTxt" type="button">Baixar texto simples (.txt)</button>
+<button class="sec" id="baixarMd" type="button">Baixar texto formatado (.md)</button>
 <button class="sec" id="copiarFinal" type="button">Copiar currículo final</button>
 </div>
 <p class="hint">Na tela de impressão, escolha “Salvar como PDF”. O texto continua selecionável, sem colunas complicadas.</p>
 <div class="row">
-<button class="sec" id="exportar" type="button">Exportar dados (JSON)</button>
-<button class="sec" id="importarBtn" type="button">Importar dados</button>
+<button class="sec" id="exportar" type="button">Guardar cópia dos dados</button>
+<button class="sec" id="importarBtn" type="button">Abrir cópia dos dados</button>
 <input type="file" id="importar" accept="application/json" hidden>
 </div>
 </section>
 
 <section class="card" id="iaCard">
-<h2>Quer ajuda de IA para reescrever? (opcional)</h2>
+<details id="iaDetalhes">
+<summary><h2>Quer ajuda de IA para reescrever? (opcional)</h2></summary>
 <p class="hint">A análise acima é grátis e não precisa de nada. Se quiser, uma IA pode propor reescritas — sempre uma a uma, para você aceitar ou recusar, e com a regra de nunca inventar experiência. No automático usamos o <strong>Groq</strong>. Sua chave fica guardada só neste aparelho.</p>
 <label for="iaPedido">O que você quer que a IA faça? (opcional)</label>
 <input type="text" id="iaPedido" placeholder="Ex.: deixar o resumo mais curto e destacar o suporte por telefone">
@@ -217,6 +223,7 @@ body{padding-bottom:0}
 <strong>Atenção ao Kilo:</strong> ele é grátis e não pede chave, mas pode usar o que você enviar para treinar modelos de IA. Currículo tem dados pessoais (nome, telefone, histórico). Por isso o automático usa o Groq. Só escolha o Kilo se estiver de acordo com isso.
 </div>
 <label for="iaChave" style="margin-top:14px">Sua chave do serviço escolhido</label>
+<p class="hint">A chave é um código que o serviço de IA (Groq, Gemini ou OpenRouter) entrega de graça no site dele, na sua conta. Ela serve só para a IA responder aqui, fica guardada neste aparelho e é opcional: a análise completa funciona sem chave nenhuma.</p>
 <input id="iaChave" type="password" autocomplete="off" placeholder="Cole sua chave uma vez">
 <div class="row">
 <button id="iaGuardar" class="sec" type="button">Guardar chave neste aparelho</button>
@@ -225,6 +232,7 @@ body{padding-bottom:0}
 <p class="err" id="iaErro" role="alert"></p>
 <div id="iaSugestoes"></div>
 <pre id="iaResultado" hidden></pre>
+</details>
 </section>
 
 </div>
@@ -253,9 +261,16 @@ body{padding-bottom:0}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const STOP=new Set(("a o e de da do das dos em no na nos nas um uma uns umas para por com sem que se ao aos à às pelo pela pelos pelas como mais muito já ser são foi ter tem têm este esta estes estas isso esse essa ou mas também quando onde seu sua seus suas nosso nossa você ele ela eles elas sobre entre após até desde durante the and or of to in for with on at by an is are be will you your we our this that as from have has experience work team job role anos ano experiência vaga candidato candidata requisitos responsabilidade responsabilidades função funções empresa oportunidade procuramos busca buscamos perfil conhecimentos conhecimento capacidade habilidades incluindo include including required requirements").split(/\s+/));
+const STOP=new Set(("a o e de da do das dos em no na nos nas um uma uns umas para por com sem que se ao aos pelo pela pelos pelas como mais muito ja ser sao foi ter tem este esta estes estas isso esse essa ou mas tambem quando onde seu sua seus suas nosso nossa voce ele ela eles elas sobre entre apos ate desde durante the and or of to in for with on at by an is are be will you your we our this that as from have has experience work team job role anos ano experiencia vaga candidato candidata requisitos responsabilidade responsabilidades funcao funcoes empresa oportunidade procuramos busca buscamos perfil conhecimentos conhecimento capacidade habilidades incluindo include including required requirements boa bom cargo dia dias mes meses valorizamos valoriza nivel area forma parte todas todos cada atuar atividades rotina rotinas minimo minima desejavel diferencial plus").split(/\s+/));
+const KW_ORIGINAL={};
+function termoVisivel(w){return KW_ORIGINAL[w]||w;}
 function keywords(text){
   const freq={};
+  for(const k of Object.keys(KW_ORIGINAL))delete KW_ORIGINAL[k];
+  for(const orig of String(text||"").split(/[^\p{L}0-9+#.\-]+/u)){
+    const n=norm(orig).replace(/^[.\-]+|[.\-]+$/g,"");
+    if(n&&orig&&!(n in KW_ORIGINAL))KW_ORIGINAL[n]=orig.toLowerCase().replace(/^[.\-]+|[.\-]+$/g,"");
+  }
   for(const w of norm(text).replace(/[^a-z0-9+#.\- ]/g," ").split(/\s+/)){
     const t=w.replace(/^[.\-]+|[.\-]+$/g,"");
     if(t.length<3||STOP.has(t)||/^\d+$/.test(t))continue;
@@ -291,10 +306,10 @@ function renderMatch(){
   const base=$("finalCv").value.trim()?$("finalCv").value:$("cv").value;
   $("tenho").innerHTML=c.presentes.length?c.presentes.map(w=>{
     const ev=estado.confirmados[w]?("Confirmado por você: "+estado.confirmados[w]):evidencia(w,base);
-    return '<div class="item"><span class="chip">'+esc(w)+'</span>'+(ev?'<p class="evidencia">Onde aparece: '+esc(ev)+"</p>":"")+"</div>";
+    return '<div class="item"><span class="chip">'+esc(termoVisivel(w))+'</span>'+(ev?'<p class="evidencia">Onde aparece: '+esc(ev)+"</p>":"")+"</div>";
   }).join(""):'<p class="hint">Nenhum termo principal encontrado ainda.</p>';
   $("falta").innerHTML=c.ausentes.length?c.ausentes.map(w=>
-    '<div class="item"><span class="chip miss">'+esc(w)+'</span>'+
+    '<div class="item"><span class="chip miss">'+esc(termoVisivel(w))+'</span>'+
     '<label style="margin-top:10px"><input type="checkbox" data-confirma="'+esc(w)+'"> Tenho isto de verdade, só esqueci de escrever</label>'+
     '<input type="text" data-prova="'+esc(w)+'" placeholder="Prova: onde e quando você usou isto" style="margin-top:8px">'+
     '<div class="row"><button class="sec" type="button" data-acao="confirmar" data-termo="'+esc(w)+'">Confirmar e adicionar</button></div></div>'
@@ -339,10 +354,10 @@ function gerarSugestoesLocais(){
 function gerarDicas(c){
   const dicas=[];
   for(const w of c.ausentes.slice(0,4)){
-    dicas.push({titulo:"Detalhe \u201C"+w+"\u201D, se for verdade",texto:"A vaga pede \u201C"+w+"\u201D e seu currículo não mostra essa palavra. Se você já usou isto em trabalho ou projeto real, inclua o termo na descrição dessa experiência, com onde e quando. Se não usou, não invente: prepare uma resposta honesta para a entrevista."});
+    dicas.push({titulo:"Detalhe \u201C"+termoVisivel(w)+"\u201D, se for verdade",texto:"A vaga pede \u201C"+termoVisivel(w)+"\u201D e seu currículo não mostra essa palavra. Se você já usou isto em trabalho ou projeto real, inclua o termo na descrição dessa experiência, com onde e quando. Se não usou, não invente: prepare uma resposta honesta para a entrevista."});
   }
   if(c.presentes.length){
-    dicas.push({titulo:"Mostre prova dos termos que você já tem",texto:"Termos como "+c.presentes.slice(0,3).map(w=>"\u201C"+w+"\u201D").join(", ")+" já estão no seu texto. Reforce cada um com um resultado concreto: números, prazos ou tamanho da equipe, só com fatos reais."});
+    dicas.push({titulo:"Mostre prova dos termos que você já tem",texto:"Termos como "+c.presentes.slice(0,3).map(w=>"\u201C"+termoVisivel(w)+"\u201D").join(", ")+" já estão no seu texto. Reforce cada um com um resultado concreto: números, prazos ou tamanho da equipe, só com fatos reais."});
   }
   dicas.push({titulo:"Espelhe o título da vaga",texto:"Se o seu cargo anterior é equivalente ao título anunciado, escreva os dois nomes juntos na experiência. Isso ajuda quem lê e os sistemas de triagem a ligarem o seu histórico à vaga, sem mudar a verdade."});
   return dicas;
@@ -382,13 +397,16 @@ function mostrarAba(nome){
   $("vistaHistorico").hidden=nome!=="historico";
   $("vistaDicas").hidden=nome!=="dicas";
   for(const b of document.querySelectorAll("[data-aba]"))b.setAttribute("aria-selected",b.dataset.aba===nome?"true":"false");
+  document.querySelector(".acoesFixas").style.display=nome==="analisar"?"":"none";
   if(nome==="historico")renderHistorico();
   window.scrollTo({top:0,behavior:"smooth"});
 }
+function anunciar(msg){const a=$("anuncio");if(a){a.textContent="";setTimeout(()=>a.textContent=msg,30);}}
+function mostrarErro(msg){const e=$("erro");e.textContent=msg;e.scrollIntoView({behavior:"smooth",block:"center"});e.focus({preventScroll:true});}
 function analisar(){
   const vaga=$("vaga").value.trim(),cv=$("cv").value.trim();
-  if(vaga.length<80){$("erro").textContent="Falta a vaga: cole o link e toque em “Preparar currículo para esta vaga”, ou cole a descrição da vaga na alternativa.";return false;}
-  if(cv.length<80){$("erro").textContent="Falta seu currículo: importe o arquivo (PDF, .txt ou .md) ou cole o texto.";return false;}
+  if(vaga.length<80){mostrarErro("Falta a vaga: cole o link e toque em “Preparar currículo para esta vaga”, ou cole a descrição da vaga na alternativa.");return false;}
+  if(cv.length<80){mostrarErro("Falta seu currículo: importe o arquivo (PDF, .txt ou .md) ou cole o texto.");return false;}
   $("erro").textContent="";
   estado.kw=keywords(vaga);
   estado.confirmados={};
@@ -397,6 +415,7 @@ function analisar(){
   estado.sugestoes=gerarSugestoesLocais();
   $("resultado").hidden=false;
   renderMatch();renderSugestoes();renderPrevia();
+  const cFim=cobertura();anunciar("Análise pronta: seu currículo já mostra "+cFim.presentes.length+" de "+cFim.total+" termos principais da vaga.");
   if(!estado.exemplo)guardarHistorico();
   $("resultado").scrollIntoView({behavior:"smooth"});
   return true;
@@ -463,13 +482,25 @@ $("historicoLista").onclick=e=>{
   mostrarAba("analisar");
   analisar();
 };
-$("apagarHistorico").onclick=()=>{
-  try{localStorage.removeItem(HIST_KEY);}catch(e){}
+let apagarArmado=false,apagarTimer=null;
+$("apagarHistorico").onclick=e=>{
+  const btn=e.target;
+  if(!apagarArmado){
+    apagarArmado=true;
+    btn.textContent="Tem certeza? Toque de novo para apagar todo o histórico";
+    apagarTimer=setTimeout(()=>{apagarArmado=false;btn.textContent="Apagar todo o histórico";},6000);
+    return;
+  }
+  clearTimeout(apagarTimer);apagarArmado=false;
+  btn.textContent="Apagar todo o histórico";
+  try{localStorage.removeItem(HIST_KEY);}catch(err){}
   renderHistorico();
+  anunciar("Histórico apagado deste aparelho.");
 };
 renderHistorico();
 $("reavaliar").onclick=()=>{renderMatch();renderPrevia();};
-$("finalCv").addEventListener("input",renderPrevia);
+let reavaliarTimer=null;
+$("finalCv").addEventListener("input",()=>{renderPrevia();if(!estado.analisado)return;clearTimeout(reavaliarTimer);reavaliarTimer=setTimeout(renderMatch,600);});
 $("modelos").onclick=e=>{
   const b=e.target.closest?e.target.closest("[data-modelo]"):null;
   if(!b)return;
